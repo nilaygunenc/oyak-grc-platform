@@ -83,14 +83,27 @@ export type PolicyStatus = 'draft' | 'pending_approval' | 'approved' | 'archived
 export interface Policy {
   id: number
   title: string
-  description: string | null
+  description?: string | null
   version: string
   status: PolicyStatus
-  policy_owner_id: number | null
-  effective_date: string | null
-  review_date: string | null
-  created_at: string
-  updated_at: string
+  policy_owner_id?: number | null
+  effective_date?: string | null
+  review_date?: string | null
+  parent_policy_id?: number | null
+ 
+  // --- Yeni QDMS / Doküman alanları (tablodaki sırayla) ---
+  no?: string | null
+  unit?: string | null
+  document_type?: string | null
+  qdms_code?: string | null
+  document_name?: string | null
+  qdms_owner?: string | null
+  qdms_document?: string | null
+  publish_rev_date?: string | null
+  distribution?: string | null
+ 
+  created_at?: string
+  updated_at?: string
 }
 
 // ===========================

@@ -9,6 +9,7 @@ from app.models.finding import Finding
 from app.models.backup import Backup, BackupLog
 from app.models.vm import VirtualMachine
 from app.models.incident import Incident
+from app.models.security_exception import SecurityException
 from app.models.mappings import (
     RiskRegulationMapping,
     RiskPolicyMapping,
@@ -47,6 +48,7 @@ __all__ = [
     "BackupLog",
     "VirtualMachine",
     "Incident",
+    "SecurityException",
     "RiskRegulationMapping",
     "RiskPolicyMapping",
     "RiskAssetMapping",

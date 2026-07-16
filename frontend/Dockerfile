@@ -2,13 +2,13 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy package files
-COPY package*.json ./
+# Bağımlılıkları önce kopyala (cache katmanı)
+COPY package.json package-lock.json* ./
 
-# Install dependencies
-RUN npm install
+# node_modules kur
+RUN npm install --legacy-peer-deps
 
-# Copy project
+# Uygulama kodu (node_modules hariç .dockerignore ile)
 COPY . .
 
 EXPOSE 3000

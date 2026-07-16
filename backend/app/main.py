@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
 from app.core.config import settings
-from app.routers import auth, users, risks, compliance, dashboard, backups, vms, policies, findings, organizational_context, isms, objectives, assets, incidents
+from app.routers import auth, users, risks, compliance, dashboard, backups, vms, policies, findings, organizational_context, isms, objectives, assets, incidents, security_exceptions
 
 
 @asynccontextmanager
@@ -56,3 +56,4 @@ app.include_router(isms.router,       prefix="/api/v1/isms",        tags=["ISMS 
 app.include_router(objectives.router, prefix="/api/v1/objectives",  tags=["Objectives & KPIs"])
 app.include_router(assets.router,    prefix="/api/v1/assets",       tags=["Asset Management"])
 app.include_router(incidents.router, prefix="/api/v1/incidents",    tags=["Incident Management"])
+app.include_router(security_exceptions.router, prefix="/api/v1/security-exceptions", tags=["Security Exceptions"])

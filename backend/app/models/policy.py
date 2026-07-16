@@ -19,7 +19,7 @@ class Policy(Base, AuditMixin):
     review_date        = Column(Date, nullable=True)
     parent_policy_id   = Column(Integer, ForeignKey("policies.id"), nullable=True)
 
-    # --- Yeni QDMS / Doküman alanları (tablodaki sırayla) ---
+    # Yeni QDMS / Doküman alanları (tablodaki sırayla) ---
     no                 = Column(String(100),  nullable=True, comment="No")
     unit               = Column(String(255),  nullable=True, comment="Birim")
     document_type      = Column(String(255),  nullable=True, comment="Doküman Tipi")
@@ -30,8 +30,16 @@ class Policy(Base, AuditMixin):
     publish_rev_date   = Column(String(100),  nullable=True, comment="Yayım & Rev Tarihi")
     distribution       = Column(Text,         nullable=True, comment="Dağıtım")
 
+    # --- Onay İş Akışı ---
+    approved_by_id     = Column(Integer, ForeignKey("users.id"), nullable=True, comment="Onaylayan kullanıcı")
+    approved_by_name   = Column(String(255),  nullable=True, comment="Onaylayan adı (metin)")
+    approval_date      = Column(Date,         nullable=True, comment="Onay tarihi")
+    approval_notes     = Column(Text,         nullable=True, comment="Onay / ret notu")
+    rejected_reason    = Column(Text,         nullable=True, comment="Red gerekçesi")
+
     # --- İlişkiler ---
     policy_owner   = relationship("User", foreign_keys=[policy_owner_id], back_populates="owned_policies")
+    approver       = relationship("User", foreign_keys=[approved_by_id])
     parent_policy  = relationship("Policy", foreign_keys=[parent_policy_id], remote_side="Policy.id", back_populates="child_versions")
     child_versions = relationship("Policy", foreign_keys=[parent_policy_id], back_populates="parent_policy")
     risk_mappings       = relationship("RiskPolicyMapping", back_populates="policy", cascade="all, delete-orphan")

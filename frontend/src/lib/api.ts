@@ -124,6 +124,21 @@ export const userApi = {
 }
 
 // ===========================
+// Security Exceptions API
+// ===========================
+export const securityExceptionApi = {
+  list: (params?: { status?: string; risk_level?: string; search?: string }) =>
+    api.get('/security-exceptions', { params }),
+  get: (id: number) => api.get(`/security-exceptions/${id}`),
+  create: (data: object) => api.post('/security-exceptions', data),
+  update: (id: number, data: object) => api.put(`/security-exceptions/${id}`, data),
+  approve: (id: number, notes?: string) => api.post(`/security-exceptions/${id}/approve`, { notes }),
+  reject: (id: number, notes?: string) => api.post(`/security-exceptions/${id}/reject`, { notes }),
+  delete: (id: number) => api.delete(`/security-exceptions/${id}`),
+  getSummary: () => api.get('/security-exceptions/summary'),
+}
+
+// ===========================
 // Backup API
 // ===========================
 export const backupApi = {
@@ -182,11 +197,16 @@ export const vmApi = {
 // ===========================
 export const policyApi = {
   list: (params?: { status?: string; skip?: number; limit?: number }) =>
-    api.get('/policies', { params }),
+    api.get('/policies/', { params }),
   get: (id: number) => api.get(`/policies/${id}`),
-  create: (data: object) => api.post('/policies', data),
+  create: (data: object) => api.post('/policies/', data),
   update: (id: number, data: object) => api.put(`/policies/${id}`, data),
   delete: (id: number) => api.delete(`/policies/${id}`),
+  // Onay İş Akışı
+  submitForApproval: (id: number) => api.post(`/policies/${id}/submit`),
+  approve: (id: number, notes?: string) => api.post(`/policies/${id}/approve`, { notes }),
+  reject: (id: number, reason: string, notes?: string) => api.post(`/policies/${id}/reject`, { reason, notes }),
+  archive: (id: number) => api.post(`/policies/${id}/archive`),
 }
 
 // ===========================

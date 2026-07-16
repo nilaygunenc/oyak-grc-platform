@@ -19,6 +19,7 @@ alembic.ini
 .env
 .env.local
 .env.production
+.env.docker
 
 # Node.js / Next.js
 node_modules/

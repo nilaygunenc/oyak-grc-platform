@@ -27,6 +27,7 @@ const navItems = [
   { label: 'Hedefler & KPI\'lar',      path: '/isms/objectives', icon: <Insights />,       badge: 'Yeni' },
   { label: 'Varlık Yönetimi',         path: '/assets',       icon: <Inventory />,         badge: 'Faz 2' },
   { label: 'Kimlik & Erişim (IAM)',    path: '/iam',          icon: <People />,            badge: 'Faz 1' },
+  { label: 'Güvenlik İstisnaları',    path: '/security-exceptions', icon: <FactCheck />,         badge: 'Yeni' },
   { label: 'Olay Yönetimi',           path: '/incidents',    icon: <BugReport />,         badge: 'Faz 2' },
   { label: 'Yedekleme Yönetimi',      path: '/backups',      icon: <HealthAndSafety />,   badge: 'Yeni' },
   { label: 'Sanal Makine Yönetimi',   path: '/vms',          icon: <Inventory />,         badge: 'Yeni' },

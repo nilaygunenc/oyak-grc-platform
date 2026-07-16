@@ -1,0 +1,5443 @@
+--
+-- PostgreSQL database cluster dump
+--
+
+-- Started on 2026-07-14 15:49:11
+
+\restrict lEYlKDmteKcIBIjxO3juceaPjJaoarnfartJQJ2DWDYzAqXAgyh2Iigy6ez06PV
+
+SET default_transaction_read_only = off;
+
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+
+--
+-- Roles
+--
+
+CREATE ROLE grc_user;
+ALTER ROLE grc_user WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS PASSWORD 'SCRAM-SHA-256$4096:sGSHwxCAvDUtbaEk0lLomg==$jJYbEDt6SoXEtUwLJAsasvnwLR5XdrEEuMORop9+2zs=:6sC+UyqdX5dht9pH01xRoYtwuY5A+VD0mC+NkXcdnGk=';
+CREATE ROLE postgres;
+ALTER ROLE postgres WITH SUPERUSER INHERIT CREATEROLE CREATEDB LOGIN REPLICATION BYPASSRLS;
+
+--
+-- User Configurations
+--
+
+
+
+
+
+
+
+
+\unrestrict lEYlKDmteKcIBIjxO3juceaPjJaoarnfartJQJ2DWDYzAqXAgyh2Iigy6ez06PV
+
+--
+-- Databases
+--
+
+--
+-- Database "template1" dump
+--
+
+\connect template1
+
+--
+-- PostgreSQL database dump
+--
+
+\restrict 6GEFFgysPjJYfI7zFWNioW2IyteMZKBZXfu7KgXqvdmU4UefpW7VVCqeNy5TPUd
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-07-14 15:49:11
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+-- Completed on 2026-07-14 15:49:12
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict 6GEFFgysPjJYfI7zFWNioW2IyteMZKBZXfu7KgXqvdmU4UefpW7VVCqeNy5TPUd
+
+--
+-- Database "bebook" dump
+--
+
+--
+-- PostgreSQL database dump
+--
+
+\restrict 3uBPOZVMnH4ztchF94ek13wtF9ScgVAjb49nLg97QQjxEbA3ybnhn1E7kGRfbUn
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-07-14 15:49:12
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 5087 (class 1262 OID 16384)
+-- Name: bebook; Type: DATABASE; Schema: -; Owner: postgres
+--
+
+CREATE DATABASE bebook WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'C';
+
+
+ALTER DATABASE bebook OWNER TO postgres;
+
+\unrestrict 3uBPOZVMnH4ztchF94ek13wtF9ScgVAjb49nLg97QQjxEbA3ybnhn1E7kGRfbUn
+\connect bebook
+\restrict 3uBPOZVMnH4ztchF94ek13wtF9ScgVAjb49nLg97QQjxEbA3ybnhn1E7kGRfbUn
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 219 (class 1259 OID 16461)
+-- Name: books; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.books (
+    id integer NOT NULL,
+    title character varying(255) NOT NULL,
+    author character varying(255) NOT NULL,
+    category character varying(100),
+    price numeric(10,2) NOT NULL,
+    description text,
+    seller_email character varying(100),
+    image_path text,
+    is_sold boolean DEFAULT false,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    publisher character varying(255)
+);
+
+
+ALTER TABLE public.books OWNER TO postgres;
+
+--
+-- TOC entry 229 (class 1259 OID 16550)
+-- Name: books_backup; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.books_backup (
+    id integer,
+    title character varying(255),
+    author character varying(255),
+    category character varying(100),
+    price numeric(10,2),
+    description text,
+    seller_email character varying(100),
+    image_path text,
+    is_sold boolean,
+    created_at timestamp without time zone,
+    publisher character varying(255)
+);
+
+
+ALTER TABLE public.books_backup OWNER TO postgres;
+
+--
+-- TOC entry 220 (class 1259 OID 16472)
+-- Name: books_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.books_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.books_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5088 (class 0 OID 0)
+-- Dependencies: 220
+-- Name: books_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.books_id_seq OWNED BY public.books.id;
+
+
+--
+-- TOC entry 221 (class 1259 OID 16473)
+-- Name: contact_messages; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.contact_messages (
+    id integer NOT NULL,
+    full_name character varying(100) NOT NULL,
+    email character varying(100) NOT NULL,
+    message text NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.contact_messages OWNER TO postgres;
+
+--
+-- TOC entry 222 (class 1259 OID 16483)
+-- Name: contact_messages_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.contact_messages_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.contact_messages_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5089 (class 0 OID 0)
+-- Dependencies: 222
+-- Name: contact_messages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.contact_messages_id_seq OWNED BY public.contact_messages.id;
+
+
+--
+-- TOC entry 228 (class 1259 OID 16525)
+-- Name: favorites; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.favorites (
+    id integer NOT NULL,
+    user_id integer NOT NULL,
+    book_id integer NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.favorites OWNER TO postgres;
+
+--
+-- TOC entry 227 (class 1259 OID 16524)
+-- Name: favorites_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.favorites_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.favorites_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5090 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: favorites_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.favorites_id_seq OWNED BY public.favorites.id;
+
+
+--
+-- TOC entry 223 (class 1259 OID 16484)
+-- Name: orders; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.orders (
+    order_id integer NOT NULL,
+    user_id integer NOT NULL,
+    book_id integer NOT NULL,
+    price numeric(10,2) NOT NULL,
+    status character varying(20) DEFAULT 'PENDING'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    book_title character varying(500),
+    book_author character varying(255),
+    book_image text,
+    book_category character varying(255),
+    seller_email character varying(255),
+    seller_id integer
+);
+
+
+ALTER TABLE public.orders OWNER TO postgres;
+
+--
+-- TOC entry 224 (class 1259 OID 16493)
+-- Name: orders_order_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.orders_order_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.orders_order_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5091 (class 0 OID 0)
+-- Dependencies: 224
+-- Name: orders_order_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.orders_order_id_seq OWNED BY public.orders.order_id;
+
+
+--
+-- TOC entry 230 (class 1259 OID 16646)
+-- Name: usermessages_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.usermessages_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.usermessages_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 231 (class 1259 OID 16647)
+-- Name: usermessages; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.usermessages (
+    id integer DEFAULT nextval('public.usermessages_id_seq'::regclass) NOT NULL,
+    sender_id integer NOT NULL,
+    receiver_id integer NOT NULL,
+    book_id integer NOT NULL,
+    message_text text NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    is_read boolean DEFAULT false,
+    is_delivered boolean DEFAULT false
+);
+
+
+ALTER TABLE public.usermessages OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 16494)
+-- Name: users; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.users (
+    user_id integer NOT NULL,
+    email character varying(100) NOT NULL,
+    password_hash text NOT NULL,
+    university character varying(150),
+    department character varying(150),
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    profile_image_path text,
+    full_name character varying(255)
+);
+
+
+ALTER TABLE public.users OWNER TO postgres;
+
+--
+-- TOC entry 226 (class 1259 OID 16503)
+-- Name: users_user_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.users_user_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.users_user_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5092 (class 0 OID 0)
+-- Dependencies: 226
+-- Name: users_user_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.users_user_id_seq OWNED BY public.users.user_id;
+
+
+--
+-- TOC entry 4885 (class 2604 OID 16504)
+-- Name: books id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.books ALTER COLUMN id SET DEFAULT nextval('public.books_id_seq'::regclass);
+
+
+--
+-- TOC entry 4888 (class 2604 OID 16505)
+-- Name: contact_messages id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.contact_messages ALTER COLUMN id SET DEFAULT nextval('public.contact_messages_id_seq'::regclass);
+
+
+--
+-- TOC entry 4895 (class 2604 OID 16528)
+-- Name: favorites id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.favorites ALTER COLUMN id SET DEFAULT nextval('public.favorites_id_seq'::regclass);
+
+
+--
+-- TOC entry 4890 (class 2604 OID 16506)
+-- Name: orders order_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.orders ALTER COLUMN order_id SET DEFAULT nextval('public.orders_order_id_seq'::regclass);
+
+
+--
+-- TOC entry 4893 (class 2604 OID 16507)
+-- Name: users user_id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.users ALTER COLUMN user_id SET DEFAULT nextval('public.users_user_id_seq'::regclass);
+
+
+--
+-- TOC entry 5069 (class 0 OID 16461)
+-- Dependencies: 219
+-- Data for Name: books; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.books (id, title, author, category, price, description, seller_email, image_path, is_sold, created_at, publisher) FROM stdin;
+46	genel kimya	raymond chang	kimya	150.00	bi kaç sayfası yırtık	nilaygunenc@gmail.com	6297a2c3-e5e7-4150-b0b3-6425590058a2.jpeg	f	2026-05-28 20:28:47.047912	
+10	Introduction to Algorithms	Thomas H. Cormen	Bilgisayar Mühendisliği	850.00	Algoritmaların temel kitabı.	elif.sahin@gmail.com	uploads/algorithms.jpg	t	2026-04-26 18:39:15.128497	MIT Press
+11	Electric Circuits	Nilsson	Elektrik-Elektronik Mühendisliği	600.00	Devre analizi kitabı.	ayse.demir@gmail.com	uploads/circuits.jpg	f	2026-04-26 18:39:15.128497	Pearson
+12	Signals and Systems	Oppenheim	Elektrik-Elektronik Mühendisliği	720.00	Sinyaller ve sistemler.	burak.kurt@gmail.com	uploads/signals.jpg	f	2026-04-26 18:39:15.128497	Prentice Hall
+14	Structural Analysis	Hibbeler	İnşaat Mühendisliği	650.00	Yapı analizi.	emre.aydin@gmail.com	uploads/structure.jpg	f	2026-04-26 18:39:15.128497	Pearson
+17	Principles of Marketing	Philip Kotler	İşletme	400.00	Pazarlama kitabı.	can.arslan@gmail.com	uploads/marketing.jpg	f	2026-04-26 18:39:15.128497	Pearson
+18	Rich Dad Poor Dad	Robert Kiyosaki	İşletme	150.00	Finans kitabı.	deniz.turan@gmail.com	uploads/richdad.jpg	f	2026-04-26 18:39:15.128497	Warner Books
+19	Design Patterns	Erich Gamma	Bilgisayar Mühendisliği	420.00	Yazılım tasarım kalıpları üzerine klasik kitap.	ahmet.yilmaz@gmail.com	uploads/design_patterns.jpg	f	2026-04-26 18:45:30.77759	Addison-Wesley
+20	The Pragmatic Programmer	Andrew Hunt	Bilgisayar Mühendisliği	380.00	Yazılım geliştirme pratikleri.	elif.sahin@gmail.com	uploads/pragmatic.jpg	f	2026-04-26 18:45:30.77759	Addison-Wesley
+21	Operating System Concepts	Silberschatz	Bilgisayar Mühendisliği	700.00	İşletim sistemleri temel kitabı.	elif.sahin@gmail.com	uploads/os.jpg	f	2026-04-26 18:45:30.77759	Wiley
+22	Database System Concepts	Abraham Silberschatz	Bilgisayar Mühendisliği	650.00	Veritabanı sistemleri.	ahmet.yilmaz@gmail.com	uploads/db.jpg	f	2026-04-26 18:45:30.77759	McGraw-Hill
+23	Power System Analysis	Hadi Saadat	Elektrik-Elektronik Mühendisliği	750.00	Güç sistemleri analizi.	ayse.demir@gmail.com	uploads/power.jpg	f	2026-04-26 18:45:30.77759	McGraw-Hill
+24	Digital Signal Processing	Proakis	Elektrik-Elektronik Mühendisliği	680.00	DSP temel kitabı.	burak.kurt@gmail.com	uploads/dsp.jpg	f	2026-04-26 18:45:30.77759	Pearson
+26	Geotechnical Engineering	Braja Das	İnşaat Mühendisliği	580.00	Zemin mekaniği.	emre.aydin@gmail.com	uploads/geo.jpg	f	2026-04-26 18:45:30.77759	Cengage
+29	Management Principles	Stephen Robbins	İşletme	350.00	Yönetim ilkeleri.	can.arslan@gmail.com	uploads/management.jpg	f	2026-04-26 18:45:30.77759	Pearson
+31	Atomic Habits	James Clear	Kişisel Gelişim	200.00	Alışkanlık oluşturma kitabı.	can.arslan@gmail.com	uploads/habits.jpg	f	2026-04-26 18:45:30.77759	Avery
+32	Deep Work	Cal Newport	Kişisel Gelişim	210.00	Derin çalışma konsepti.	elif.sahin@gmail.com	uploads/deepwork.jpg	f	2026-04-26 18:45:30.77759	Grand Central
+35	sayısal elektronik	hüseyin demirel	fizik	500.00	yıpranmış	nilaygunenc@gmail.com	e40d405b-7d0f-4ff7-a297-b7c4fbbdefb3.jpeg	f	2026-05-13 20:33:25.267089	
+36	a	a	a	1.00	a	aa@gmail.com	\N	f	2026-05-26 00:59:44.788377	
+37	a	a	a	1.00	a	aa@gmail.com	\N	f	2026-05-26 00:59:49.808243	
+38	a	a	a	1.00	a	aa@gmail.com	\N	f	2026-05-26 00:59:51.051205	
+39	a	a	a	1.00	a	aa@gmail.com	76be3e91-3b6d-4474-81fa-2b90ac30ad52.png	f	2026-05-26 00:59:53.9534	
+48	electric circuit	Matthew Sadiku	fizik	410.00	yok	nilaygunenc@gmail.com	19c79712-9622-4b0d-83f3-508cf315d5cb.jpeg	f	2026-05-28 21:02:58.915174	
+9	Clean Code	Robert C. Martin	Bilgisayar Mühendisliği	320.00	Temiz kod yazma rehberi.	ahmet.yilmaz@gmail.com	uploads/clean_code.jpg	t	2026-04-26 18:39:15.128497	Prentice Hall
+40	qs	shh	shh	23.00	hwhs	nilaygunenc@gmail.com	d1e44425-3f7d-4145-82f9-c6c2f532dd33.jpg	f	2026-05-27 21:57:43.337848	
+41	hgfds	bvc	bvc	45.00	gfds	ulku14gunenc@gmail.com	\N	f	2026-05-27 23:50:06.907205	
+42	tıbbi biyoloji	ayşe başaran	tıp	560.00	tıp 1.sınıfta kullandım .	nilaygunenc@gmail.com	5a087832-a6f6-4320-90ba-6d428c47310f.jpg	f	2026-05-28 20:24:17.981216	
+43	sosyoloji	mustafa aydın	sosyoloji	450.00	yok	nilaygunenc@gmail.com	6417482f-2fc3-49f8-9677-4a54341bc087.jfif	f	2026-05-28 20:25:08.123746	
+44	medeni hukuk	turgut akıntürk	hukuk	860.00	hukuk fakültesi 1 .sınıfta kullandım	nilaygunenc@gmail.com	3af327bd-d269-4a74-a00c-21bbab73c594.png	f	2026-05-28 20:26:30.340099	
+49	anatomi	anne gilroy	tıp	400.00	yok	an@gmail.com	630a97c9-99ee-4c4f-aafb-7bd74052afb0.jpg	f	2026-05-28 22:03:18.45714	palme
+\.
+
+
+--
+-- TOC entry 5079 (class 0 OID 16550)
+-- Dependencies: 229
+-- Data for Name: books_backup; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.books_backup (id, title, author, category, price, description, seller_email, image_path, is_sold, created_at, publisher) FROM stdin;
+1	jejddjd	jddjddjdjd	hddhddh	6565.00	shshs	sateylul5@gmail.com	\N	f	2026-03-29 02:07:37.449908	\N
+2	ahahah	hsjdjdhs	hddhddh	64.00	shshs	sateylul5@gmail.com	https://m.media-amazon.com/images/I/41T5H8u7fUL._AC_UF1000,1000_QL80_.jpg	f	2026-03-29 02:10:35.838831	\N
+3	İnsan İlişkileri ve İletişim	Kolektif	edebiyt	25.00	yok	ilayda787@gmail.com	https://m.media-amazon.com/images/I/41T5H8u7fUL._AC_UF1000,1000_QL80_.jpg	f	2026-04-15 14:42:43.552636	Pegem Akademi Yayıncılık
+4	as	as	as	3.00	as	ilayda787@gmail.com	https://m.media-amazon.com/images/I/41T5H8u7fUL._AC_UF1000,1000_QL80_.jpg	f	2026-04-17 02:42:16.105318	as
+5	ah	h	g	2.00	a	ilayda787@gmail.com	/uploads/57b48aff-68ee-4813-9075-2a10b7f12418.jpg	f	2026-04-18 23:56:15.990015	g
+\.
+
+
+--
+-- TOC entry 5071 (class 0 OID 16473)
+-- Dependencies: 221
+-- Data for Name: contact_messages; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.contact_messages (id, full_name, email, message, created_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5078 (class 0 OID 16525)
+-- Dependencies: 228
+-- Data for Name: favorites; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.favorites (id, user_id, book_id, created_at) FROM stdin;
+23	18	46	2026-05-28 20:54:56.027461
+24	18	43	2026-05-28 20:55:16.722448
+25	24	46	2026-05-31 03:04:59.536396
+\.
+
+
+--
+-- TOC entry 5073 (class 0 OID 16484)
+-- Dependencies: 223
+-- Data for Name: orders; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.orders (order_id, user_id, book_id, price, status, created_at, book_title, book_author, book_image, book_category, seller_email, seller_id) FROM stdin;
+1	2	0	250.00	PENDING	2026-04-04 23:54:06.020349	\N	\N	\N	\N	\N	\N
+2	2	0	250.00	PENDING	2026-04-05 00:00:36.29869	\N	\N	\N	\N	\N	\N
+3	2	3	250.00	PENDING	2026-04-05 00:01:05.598745	\N	\N	\N	\N	\N	\N
+4	2	2	250.00	PENDING	2026-04-05 00:03:52.567292	\N	\N	\N	\N	\N	\N
+5	4	1	6565.00	PENDING	2026-04-18 23:15:48.692324	\N	\N	\N	\N	\N	\N
+6	4	1	6565.00	PENDING	2026-04-18 23:15:49.171083	\N	\N	\N	\N	\N	\N
+7	5	3	25.00	PENDING	2026-04-18 23:53:50.947556	\N	\N	\N	\N	\N	\N
+8	5	3	25.00	PENDING	2026-04-19 01:18:53.198644	\N	\N	\N	\N	\N	\N
+9	4	6	1.00	PENDING	2026-04-19 02:49:03.625649	\N	\N	\N	\N	\N	\N
+14	18	10	585.00	SUCCESS	2026-05-26 01:26:21.788245	Introduction to Algorithms	Thomas H. Cormen	uploads/algorithms.jpg	Bilgisayar Mühendisliği	elif.sahin@gmail.com	13
+13	18	10	850.00	SUCCESS	2026-05-26 01:25:59.07911	Introduction to Algorithms	Thomas H. Cormen	uploads/algorithms.jpg	Bilgisayar Mühendisliği	elif.sahin@gmail.com	13
+12	18	10	850.00	SUCCESS	2026-05-26 01:10:26.432764	Introduction to Algorithms	Thomas H. Cormen	uploads/algorithms.jpg	Bilgisayar Mühendisliği	elif.sahin@gmail.com	13
+11	18	10	850.00	SUCCESS	2026-05-26 01:10:21.600247	Introduction to Algorithms	Thomas H. Cormen	uploads/algorithms.jpg	Bilgisayar Mühendisliği	elif.sahin@gmail.com	13
+10	4	10	850.00	PENDING	2026-05-13 21:36:24.60646	Introduction to Algorithms	Thomas H. Cormen	uploads/algorithms.jpg	Bilgisayar Mühendisliği	elif.sahin@gmail.com	13
+16	18	9	320.00	SUCCESS	2026-05-26 01:38:37.327835	Clean Code	Robert C. Martin	uploads/clean_code.jpg	Bilgisayar Mühendisliği	ahmet.yilmaz@gmail.com	8
+15	18	9	585.00	SUCCESS	2026-05-26 01:26:21.788245	Clean Code	Robert C. Martin	uploads/clean_code.jpg	Bilgisayar Mühendisliği	ahmet.yilmaz@gmail.com	8
+17	18	30	280.00	SUCCESS	2026-05-26 01:50:11.113809	Financial Intelligence	Karen Berman	uploads/finance.jpg	İşletme	deniz.turan@gmail.com	17
+18	20	33	390.00	SUCCESS	2026-05-26 01:55:13.924046	Clean Architecture	Robert C. Martin	uploads/clean_arch.jpg	Bilgisayar Mühendisliği	nilaygunenc@gmail.com	18
+19	20	33	390.00	SUCCESS	2026-05-26 01:56:08.435111	Clean Architecture	Robert C. Martin	uploads/clean_arch.jpg	Bilgisayar Mühendisliği	nilaygunenc@gmail.com	18
+21	21	34	950.00	SUCCESS	2026-05-27 23:45:58.280583	Artificial Intelligence: A Modern Approach	Stuart Russell	uploads/ai.jpg	Bilgisayar Mühendisliği	nilaygunenc@gmail.com	18
+20	18	25	600.00	SUCCESS	2026-05-26 02:29:53.311592	Reinforced Concrete Design	Jack McCormac	uploads/concrete.jpg	İnşaat Mühendisliği	mehmet.kaya@gmail.com	10
+22	18	47	200.00	SUCCESS	2026-05-28 21:05:48.105777	Lineer Cebir ve Çözümlü Problemleri	Prof. Dr. A. Göksel Ağargün,	4a5b99cd-41c7-454c-a50a-9e942aa1263f.jfif	lineer cebir	ulku14gunenc@gmail.com	20
+23	18	47	200.00	SUCCESS	2026-05-28 21:06:50.807702	Lineer Cebir ve Çözümlü Problemleri	Prof. Dr. A. Göksel Ağargün,	4a5b99cd-41c7-454c-a50a-9e942aa1263f.jfif	lineer cebir	ulku14gunenc@gmail.com	20
+24	24	28	260.00	SUCCESS	2026-05-31 03:04:00.03029	Psychology of Learning	Edward Thorndike	uploads/learning.jpg	Psikoloji	selin.oz@gmail.com	15
+25	24	27	310.00	SUCCESS	2026-05-31 03:04:42.511161	Cognitive Psychology	Robert Sternberg	uploads/cognitive.jpg	Psikoloji	zeynep.celik@gmail.com	11
+26	20	13	500.00	SUCCESS	2026-06-07 21:20:42.80458	Engineering Mechanics	Meriam	uploads/statics.jpg	İnşaat Mühendisliği	mehmet.kaya@gmail.com	10
+27	20	16	180.00	SUCCESS	2026-06-07 21:23:11.819407	Man's Search for Meaning	Viktor Frankl	uploads/meaning.jpg	Psikoloji	selin.oz@gmail.com	15
+28	18	15	290.00	SUCCESS	2026-06-07 21:28:24.162012	Thinking Fast and Slow	Daniel Kahneman	uploads/thinking.jpg	Psikoloji	zeynep.celik@gmail.com	11
+29	25	45	740.00	SUCCESS	2026-06-07 21:37:16.837691	anayasa hukuku	ibrahim kabaloğlu	1e74680a-3ee5-4ee0-9409-684a73fe4bf2.jpg	hukuk	nilaygunenc@gmail.com	18
+\.
+
+
+--
+-- TOC entry 5081 (class 0 OID 16647)
+-- Dependencies: 231
+-- Data for Name: usermessages; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.usermessages (id, sender_id, receiver_id, book_id, message_text, created_at, is_read, is_delivered) FROM stdin;
+1	18	8	22	merhaba ahmet	2026-05-21 22:56:46.537316	f	f
+2	18	8	22	nasılsın 	2026-05-21 22:56:54.885133	f	f
+3	18	14	12	indiirim	2026-05-26 01:09:47.179808	f	f
+4	18	17	30	🎉 Tebrikler! "Financial Intelligence" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-05-26 01:50:12.372334	f	t
+7	18	8	22	Hh	2026-05-26 02:30:26.188304	f	f
+8	18	8	22	❤️	2026-05-26 02:30:48.258389	f	f
+10	21	18	34	bu kitabı almak istiyorum indirim olur mu	2026-05-27 23:42:25.795765	t	t
+11	21	18	34	🎉 Tebrikler! "Artificial Intelligence: A Modern Approach" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-05-27 23:45:59.329429	t	t
+12	20	18	45	kitap için indirim yapar mısınız	2026-05-28 21:03:38.870755	t	t
+14	18	10	25	🎉 Tebrikler! "Reinforced Concrete Design" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-05-28 21:06:51.370187	f	t
+15	18	20	47	🎉 Tebrikler! "Lineer Cebir ve Çözümlü Problemleri" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-05-28 21:06:51.370187	t	t
+16	24	15	28	🎉 Tebrikler! "Psychology of Learning" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-05-31 03:04:00.861231	f	t
+17	24	11	27	🎉 Tebrikler! "Cognitive Psychology" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-05-31 03:04:43.831327	f	t
+13	18	20	45	tabiki	2026-05-28 21:05:16.0607	t	t
+18	20	10	13	🎉 Tebrikler! "Engineering Mechanics" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-06-07 21:23:12.461366	f	t
+19	20	15	16	🎉 Tebrikler! "Man's Search for Meaning" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-06-07 21:23:12.461366	f	t
+20	18	11	15	🎉 Tebrikler! "Thinking Fast and Slow" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-06-07 21:28:25.309744	f	t
+22	25	18	45	🎉 Tebrikler! "anayasa hukuku" adlı kitabınız satıldı. Ödeme iyzico güvencesiyle alındı. Lütfen kitabı alıcıya en kısa sürede gönderin.	2026-06-07 21:37:19.012346	t	t
+21	25	18	45	Merhaba	2026-06-07 21:36:20.814144	t	t
+23	18	25	45	Gule güle kullan:)	2026-06-07 21:41:50.652534	t	t
+\.
+
+
+--
+-- TOC entry 5075 (class 0 OID 16494)
+-- Dependencies: 225
+-- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.users (user_id, email, password_hash, university, department, created_at, profile_image_path, full_name) FROM stdin;
+3	sateylul2@gmail.com	$2b$12$oSS5BARpBpuD9Eg8SYHFIeJXgVaAJj6YmXY3Y3/nNpDkCCTPn88L.	İstanbul Teknik Üniversitesi	İşletme	2026-02-23 00:33:38.126146	\N	\N
+4	sateylul5@gmail.com	$2b$12$wp3IjjGTwrH17l6xZg/G3OlF1PZ4dBYkXwBi/EVG4UsJuHC87/Rk2	Diğer	Psikoloji	2026-04-04 22:18:59.602644	\N	\N
+5	ilayda787@gmail.com	$2b$12$u6T8Ca6WX3j6Mi9VObCC7uumIeJgUfo0ye7.pxZZyNCK3lS20atbS	Zonguldak Bülent Ecevit Üniversitesi	Psikoloji	2026-04-15 14:39:52.684771	\N	\N
+8	ahmet.yilmaz@gmail.com	123456	İTÜ	Bilgisayar Mühendisliği	2026-04-26 18:36:45.909321	\N	\N
+9	ayse.demir@gmail.com	123456	ODTÜ	Elektrik-Elektronik Mühendisliği	2026-04-26 18:36:45.909321	\N	\N
+10	mehmet.kaya@gmail.com	123456	YTÜ	İnşaat Mühendisliği	2026-04-26 18:36:45.909321	\N	\N
+11	zeynep.celik@gmail.com	123456	Hacettepe Üniversitesi	Psikoloji	2026-04-26 18:36:45.909321	\N	\N
+12	can.arslan@gmail.com	123456	Boğaziçi Üniversitesi	İşletme	2026-04-26 18:36:45.909321	\N	\N
+13	elif.sahin@gmail.com	123456	Ege Üniversitesi	Bilgisayar Mühendisliği	2026-04-26 18:36:45.909321	\N	\N
+14	burak.kurt@gmail.com	123456	Gazi Üniversitesi	Elektrik-Elektronik Mühendisliği	2026-04-26 18:36:45.909321	\N	\N
+15	selin.oz@gmail.com	123456	Marmara Üniversitesi	Psikoloji	2026-04-26 18:36:45.909321	\N	\N
+16	emre.aydin@gmail.com	123456	Karadeniz Teknik Üniversitesi	İnşaat Mühendisliği	2026-04-26 18:36:45.909321	\N	\N
+17	deniz.turan@gmail.com	123456	Dokuz Eylül Üniversitesi	İşletme	2026-04-26 18:36:45.909321	\N	\N
+19	okcagatay551@gmail.com	$2b$12$skBiELBUk4jPnU5HJy/fEefZRC.t2ORMLPRbgrTaowE6orz0tn9.O	İstanbul Teknik Üniversitesi	Psikoloji	2026-05-13 21:38:40.50481	\N	\N
+21	zynpover@gmail.com	$2b$12$4x/2UXGCPrexMG3ER3Nt0.gYlEooXHWdTE/h9WU81eH93YwiMwUIm	Hacettepe Üniversitesi	Endüstri Mühendisliği	2026-05-27 23:30:56.903654	\N	zeynep buse over
+22	gfds@gmail.com	$2b$12$WDS0Wq.8LkPlJxvpYb1hJeKrw1Uoh6b4GXGdhFnYbwV/BqAy6XsT2	Boğaziçi Üniversitesi	Tıp	2026-05-27 23:48:22.00137	\N	sss
+23	an@gmail.com	$2b$12$4hTwjvK2ZEmNt5sFGJbxc..NjXkN9cncLQgpuW.2FZO4d4T.ejuLC	Hacettepe Üniversitesi	Tıp	2026-05-28 21:55:24.01333	\N	an
+24	mehmettgunencc@gmail.com	$2b$12$AxR5RWI2TOSKzEbcTiFOY.KhZq4QUa.GhK7iMZPXP2n8jb0Vzw8Aq	Bilkent Üniversitesi	Psikoloji	2026-05-31 03:01:39.283487	uploads/profiles/profile_24.jpg	mehmet günenç
+20	ulku14gunenc@gmail.com	$2b$12$HH8n0iM4Y8Cb9i3Bym5SB.IQFAiSDmv9GpcQmcg1EmhI43hrvoraK	Boğaziçi Üniversitesi	Endüstri Mühendisliği	2026-05-26 01:54:55.90306	uploads/profiles/profile_20.png	\N
+25	merveyilmaz1701@gmail.com	$2b$12$BoNR.1Mr6a2PL5n9dmjmKeVdQLOgJeTYwJ1c7gwZn9Aii5BeJrkaG	Zonguldak Bülent Ecevit Üniversitesi	Bilgisayar Mühendisliği	2026-06-07 21:31:55.170951	uploads/profiles/profile_25.jpg	merve yilmaz
+18	nilaygunenc@gmail.com	$2b$12$2lFC01HpOdAywBcuuLgSzucURqClksYaIbGa3DVXpHWJCV/fjOCF2	Zonguldak Bülent Ecevit Üniversitesi	Bilgisayar Mühendisliği	2026-04-26 18:42:56.566068	uploads/profiles/profile_18.jpg	\N
+\.
+
+
+--
+-- TOC entry 5093 (class 0 OID 0)
+-- Dependencies: 220
+-- Name: books_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.books_id_seq', 50, true);
+
+
+--
+-- TOC entry 5094 (class 0 OID 0)
+-- Dependencies: 222
+-- Name: contact_messages_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.contact_messages_id_seq', 1, false);
+
+
+--
+-- TOC entry 5095 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: favorites_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.favorites_id_seq', 29, true);
+
+
+--
+-- TOC entry 5096 (class 0 OID 0)
+-- Dependencies: 224
+-- Name: orders_order_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.orders_order_id_seq', 29, true);
+
+
+--
+-- TOC entry 5097 (class 0 OID 0)
+-- Dependencies: 230
+-- Name: usermessages_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.usermessages_id_seq', 23, true);
+
+
+--
+-- TOC entry 5098 (class 0 OID 0)
+-- Dependencies: 226
+-- Name: users_user_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.users_user_id_seq', 25, true);
+
+
+--
+-- TOC entry 4902 (class 2606 OID 16509)
+-- Name: books books_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.books
+    ADD CONSTRAINT books_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4904 (class 2606 OID 16511)
+-- Name: contact_messages contact_messages_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.contact_messages
+    ADD CONSTRAINT contact_messages_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4912 (class 2606 OID 16534)
+-- Name: favorites favorites_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.favorites
+    ADD CONSTRAINT favorites_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4906 (class 2606 OID 16513)
+-- Name: orders orders_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.orders
+    ADD CONSTRAINT orders_pkey PRIMARY KEY (order_id);
+
+
+--
+-- TOC entry 4917 (class 2606 OID 16536)
+-- Name: favorites unique_user_book; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.favorites
+    ADD CONSTRAINT unique_user_book UNIQUE (user_id, book_id);
+
+
+--
+-- TOC entry 4919 (class 2606 OID 16662)
+-- Name: usermessages usermessages_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.usermessages
+    ADD CONSTRAINT usermessages_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4908 (class 2606 OID 16515)
+-- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_email_key UNIQUE (email);
+
+
+--
+-- TOC entry 4910 (class 2606 OID 16517)
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_pkey PRIMARY KEY (user_id);
+
+
+--
+-- TOC entry 4913 (class 1259 OID 16548)
+-- Name: idx_favorites_book_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_favorites_book_id ON public.favorites USING btree (book_id);
+
+
+--
+-- TOC entry 4914 (class 1259 OID 16549)
+-- Name: idx_favorites_created_at; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_favorites_created_at ON public.favorites USING btree (created_at DESC);
+
+
+--
+-- TOC entry 4915 (class 1259 OID 16547)
+-- Name: idx_favorites_user_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_favorites_user_id ON public.favorites USING btree (user_id);
+
+
+--
+-- TOC entry 4920 (class 2606 OID 16542)
+-- Name: favorites fk_book; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.favorites
+    ADD CONSTRAINT fk_book FOREIGN KEY (book_id) REFERENCES public.books(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4921 (class 2606 OID 16537)
+-- Name: favorites fk_user; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.favorites
+    ADD CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES public.users(user_id) ON DELETE CASCADE;
+
+
+-- Completed on 2026-07-14 15:49:13
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict 3uBPOZVMnH4ztchF94ek13wtF9ScgVAjb49nLg97QQjxEbA3ybnhn1E7kGRfbUn
+
+--
+-- Database "etkinlik_platform" dump
+--
+
+--
+-- PostgreSQL database dump
+--
+
+\restrict 7uuQ3lqtQDK0xTwaxUyKuaAJ1n9ORYxbvlk7i4RTYGmi81hJ7VsUDocs2ExSKuT
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-07-14 15:49:13
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 5066 (class 1262 OID 16555)
+-- Name: etkinlik_platform; Type: DATABASE; Schema: -; Owner: postgres
+--
+
+CREATE DATABASE etkinlik_platform WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'C';
+
+
+ALTER DATABASE etkinlik_platform OWNER TO postgres;
+
+\unrestrict 7uuQ3lqtQDK0xTwaxUyKuaAJ1n9ORYxbvlk7i4RTYGmi81hJ7VsUDocs2ExSKuT
+\connect etkinlik_platform
+\restrict 7uuQ3lqtQDK0xTwaxUyKuaAJ1n9ORYxbvlk7i4RTYGmi81hJ7VsUDocs2ExSKuT
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 220 (class 1259 OID 16557)
+-- Name: events; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.events (
+    id integer NOT NULL,
+    event_name character varying(255) NOT NULL,
+    event_type character varying(100) NOT NULL,
+    event_date date NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP,
+    user_id integer,
+    slug character varying(255),
+    package_type character varying(50),
+    welcome_title character varying(255),
+    welcome_subtitle text,
+    upload_instructions text,
+    thank_you_message text,
+    custom_logo_url text,
+    background_image_url text,
+    is_active boolean DEFAULT true,
+    is_public boolean DEFAULT true,
+    updated_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.events OWNER TO postgres;
+
+--
+-- TOC entry 219 (class 1259 OID 16556)
+-- Name: events_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.events_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.events_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5067 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.events_id_seq OWNED BY public.events.id;
+
+
+--
+-- TOC entry 222 (class 1259 OID 16569)
+-- Name: guests; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.guests (
+    id integer NOT NULL,
+    event_id integer,
+    full_name character varying(150) NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.guests OWNER TO postgres;
+
+--
+-- TOC entry 221 (class 1259 OID 16568)
+-- Name: guests_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.guests_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.guests_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5068 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: guests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.guests_id_seq OWNED BY public.guests.id;
+
+
+--
+-- TOC entry 224 (class 1259 OID 16584)
+-- Name: media_posts; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.media_posts (
+    id integer NOT NULL,
+    event_id integer,
+    guest_id integer,
+    message character varying(255),
+    media_url text NOT NULL,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.media_posts OWNER TO postgres;
+
+--
+-- TOC entry 223 (class 1259 OID 16583)
+-- Name: media_posts_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.media_posts_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.media_posts_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5069 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: media_posts_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.media_posts_id_seq OWNED BY public.media_posts.id;
+
+
+--
+-- TOC entry 226 (class 1259 OID 16608)
+-- Name: users; Type: TABLE; Schema: public; Owner: postgres
+--
+
+CREATE TABLE public.users (
+    id integer NOT NULL,
+    full_name character varying(150) NOT NULL,
+    email character varying(255) NOT NULL,
+    password_hash text NOT NULL,
+    role character varying(50) DEFAULT 'event_owner'::character varying,
+    created_at timestamp without time zone DEFAULT CURRENT_TIMESTAMP
+);
+
+
+ALTER TABLE public.users OWNER TO postgres;
+
+--
+-- TOC entry 225 (class 1259 OID 16607)
+-- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: postgres
+--
+
+CREATE SEQUENCE public.users_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.users_id_seq OWNER TO postgres;
+
+--
+-- TOC entry 5070 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: postgres
+--
+
+ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
+
+
+--
+-- TOC entry 4871 (class 2604 OID 16560)
+-- Name: events id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.events ALTER COLUMN id SET DEFAULT nextval('public.events_id_seq'::regclass);
+
+
+--
+-- TOC entry 4876 (class 2604 OID 16572)
+-- Name: guests id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.guests ALTER COLUMN id SET DEFAULT nextval('public.guests_id_seq'::regclass);
+
+
+--
+-- TOC entry 4878 (class 2604 OID 16587)
+-- Name: media_posts id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.media_posts ALTER COLUMN id SET DEFAULT nextval('public.media_posts_id_seq'::regclass);
+
+
+--
+-- TOC entry 4880 (class 2604 OID 16611)
+-- Name: users id; Type: DEFAULT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
+
+
+--
+-- TOC entry 5054 (class 0 OID 16557)
+-- Dependencies: 220
+-- Data for Name: events; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.events (id, event_name, event_type, event_date, created_at, user_id, slug, package_type, welcome_title, welcome_subtitle, upload_instructions, thank_you_message, custom_logo_url, background_image_url, is_active, is_public, updated_at) FROM stdin;
+1	a	Düğün	2026-10-15	2026-05-08 21:13:25.330965	1	a-düğün-005327	dugun	jh	gf	Lütfen fotoğraf ve videolarınızı yükleyin!	Anılarınızı bizimle paylaştığınız için teşekkür ederiz! ❤️	\N	\N	t	t	2026-05-08 21:13:25.364513
+2	s	Doğum Günü	2225-11-15	2026-05-08 21:16:12.772916	1	s-doğum-günü-172768	dogum-gunu	ytr	s	Lütfen fotoğraf ve videolarınızı yükleyin!	Anılarınızı bizimle paylaştığınız için teşekkür ederiz! ❤️	\N	\N	t	t	2026-05-08 21:16:12.785104
+3	m	Doğum Günü	2026-12-15	2026-05-08 22:44:19.584405	1	m-doğum-günü-459579	dogum-gunu	h	k	Lütfen fotoğraf ve videolarınızı yükleyin!	Anılarınızı bizimle paylaştığınız için teşekkür ederiz! ❤️	\N	\N	t	t	2026-05-08 22:44:19.620173
+\.
+
+
+--
+-- TOC entry 5056 (class 0 OID 16569)
+-- Dependencies: 222
+-- Data for Name: guests; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.guests (id, event_id, full_name, created_at) FROM stdin;
+1	1	nilay günenç	2026-05-08 21:15:23.572472
+2	1	j	2026-05-08 22:44:50.4635
+\.
+
+
+--
+-- TOC entry 5058 (class 0 OID 16584)
+-- Dependencies: 224
+-- Data for Name: media_posts; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.media_posts (id, event_id, guest_id, message, media_url, created_at) FROM stdin;
+1	1	1	tebriklerrr	/uploads/1778264123558-u1w14o	2026-05-08 21:15:23.60581
+2	1	2	k	/uploads/1778269490448-w04y9c	2026-05-08 22:44:50.47087
+\.
+
+
+--
+-- TOC entry 5060 (class 0 OID 16608)
+-- Dependencies: 226
+-- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: postgres
+--
+
+COPY public.users (id, full_name, email, password_hash, role, created_at) FROM stdin;
+1	nilaygünenç	nilaygunenc@gmail.com	$2b$10$tTd7qQJyBCNL2NDSQ4k0S.TD901wt1KCNp2L3grw3SRqorHQDBY/K	event_owner	2026-05-08 20:31:33.131778
+2	Test Kullanıcı	test@test.com	$2a$10$rOZxQKJ9YXZ5YqN5YqN5YeN5YqN5YqN5YqN5YqN5YqN5YqN5YqN5Y	event_owner	2026-05-08 21:11:33.824099
+\.
+
+
+--
+-- TOC entry 5071 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: events_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.events_id_seq', 3, true);
+
+
+--
+-- TOC entry 5072 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: guests_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.guests_id_seq', 2, true);
+
+
+--
+-- TOC entry 5073 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: media_posts_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.media_posts_id_seq', 2, true);
+
+
+--
+-- TOC entry 5074 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: users_id_seq; Type: SEQUENCE SET; Schema: public; Owner: postgres
+--
+
+SELECT pg_catalog.setval('public.users_id_seq', 3, true);
+
+
+--
+-- TOC entry 4884 (class 2606 OID 16567)
+-- Name: events events_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.events
+    ADD CONSTRAINT events_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4886 (class 2606 OID 16630)
+-- Name: events events_slug_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.events
+    ADD CONSTRAINT events_slug_key UNIQUE (slug);
+
+
+--
+-- TOC entry 4890 (class 2606 OID 16577)
+-- Name: guests guests_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.guests
+    ADD CONSTRAINT guests_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4896 (class 2606 OID 16594)
+-- Name: media_posts media_posts_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.media_posts
+    ADD CONSTRAINT media_posts_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4899 (class 2606 OID 16623)
+-- Name: users users_email_key; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_email_key UNIQUE (email);
+
+
+--
+-- TOC entry 4901 (class 2606 OID 16621)
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 4887 (class 1259 OID 16637)
+-- Name: idx_events_slug; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_events_slug ON public.events USING btree (slug);
+
+
+--
+-- TOC entry 4888 (class 1259 OID 16636)
+-- Name: idx_events_user_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_events_user_id ON public.events USING btree (user_id);
+
+
+--
+-- TOC entry 4891 (class 1259 OID 16639)
+-- Name: idx_guests_event_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_guests_event_id ON public.guests USING btree (event_id);
+
+
+--
+-- TOC entry 4892 (class 1259 OID 16642)
+-- Name: idx_media_created_at; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_media_created_at ON public.media_posts USING btree (created_at DESC);
+
+
+--
+-- TOC entry 4893 (class 1259 OID 16640)
+-- Name: idx_media_event_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_media_event_id ON public.media_posts USING btree (event_id);
+
+
+--
+-- TOC entry 4894 (class 1259 OID 16641)
+-- Name: idx_media_guest_id; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_media_guest_id ON public.media_posts USING btree (guest_id);
+
+
+--
+-- TOC entry 4897 (class 1259 OID 16638)
+-- Name: idx_users_email; Type: INDEX; Schema: public; Owner: postgres
+--
+
+CREATE INDEX idx_users_email ON public.users USING btree (email);
+
+
+--
+-- TOC entry 4902 (class 2606 OID 16624)
+-- Name: events events_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.events
+    ADD CONSTRAINT events_user_id_fkey FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4903 (class 2606 OID 16578)
+-- Name: guests guests_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.guests
+    ADD CONSTRAINT guests_event_id_fkey FOREIGN KEY (event_id) REFERENCES public.events(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4904 (class 2606 OID 16595)
+-- Name: media_posts media_posts_event_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.media_posts
+    ADD CONSTRAINT media_posts_event_id_fkey FOREIGN KEY (event_id) REFERENCES public.events(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 4905 (class 2606 OID 16600)
+-- Name: media_posts media_posts_guest_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: postgres
+--
+
+ALTER TABLE ONLY public.media_posts
+    ADD CONSTRAINT media_posts_guest_id_fkey FOREIGN KEY (guest_id) REFERENCES public.guests(id) ON DELETE CASCADE;
+
+
+-- Completed on 2026-07-14 15:49:14
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict 7uuQ3lqtQDK0xTwaxUyKuaAJ1n9ORYxbvlk7i4RTYGmi81hJ7VsUDocs2ExSKuT
+
+--
+-- Database "grc_platform" dump
+--
+
+--
+-- PostgreSQL database dump
+--
+
+\restrict 8g5eaTnX2JF5Gi7aKsKpygBU6q2g3BIRPlgRkjAuWzZEit06h2hzWvLPvPkBEDD
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-07-14 15:49:14
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 5505 (class 1262 OID 17243)
+-- Name: grc_platform; Type: DATABASE; Schema: -; Owner: grc_user
+--
+
+CREATE DATABASE grc_platform WITH TEMPLATE = template0 ENCODING = 'UTF8' LOCALE_PROVIDER = libc LOCALE = 'C';
+
+
+ALTER DATABASE grc_platform OWNER TO grc_user;
+
+\unrestrict 8g5eaTnX2JF5Gi7aKsKpygBU6q2g3BIRPlgRkjAuWzZEit06h2hzWvLPvPkBEDD
+\connect grc_platform
+\restrict 8g5eaTnX2JF5Gi7aKsKpygBU6q2g3BIRPlgRkjAuWzZEit06h2hzWvLPvPkBEDD
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+--
+-- TOC entry 913 (class 1247 OID 17268)
+-- Name: backupfrequency; Type: TYPE; Schema: public; Owner: grc_user
+--
+
+CREATE TYPE public.backupfrequency AS ENUM (
+    'daily',
+    'weekly',
+    'monthly',
+    'hourly',
+    'real_time'
+);
+
+
+ALTER TYPE public.backupfrequency OWNER TO grc_user;
+
+--
+-- TOC entry 1000 (class 1247 OID 18133)
+-- Name: backuplogstatus; Type: TYPE; Schema: public; Owner: grc_user
+--
+
+CREATE TYPE public.backuplogstatus AS ENUM (
+    'success',
+    'failed',
+    'skipped',
+    'running'
+);
+
+
+ALTER TYPE public.backuplogstatus OWNER TO grc_user;
+
+--
+-- TOC entry 910 (class 1247 OID 17254)
+-- Name: backuptype; Type: TYPE; Schema: public; Owner: grc_user
+--
+
+CREATE TYPE public.backuptype AS ENUM (
+    'azure_backup',
+    'veeam_backup',
+    'acronis_backup',
+    'commvault',
+    'veritas_netbackup',
+    'other'
+);
+
+
+ALTER TYPE public.backuptype OWNER TO grc_user;
+
+--
+-- TOC entry 907 (class 1247 OID 17245)
+-- Name: classificationname; Type: TYPE; Schema: public; Owner: grc_user
+--
+
+CREATE TYPE public.classificationname AS ENUM (
+    'low',
+    'medium',
+    'high',
+    'very_high'
+);
+
+
+ALTER TYPE public.classificationname OWNER TO grc_user;
+
+--
+-- TOC entry 919 (class 1247 OID 17290)
+-- Name: vmrisklevel; Type: TYPE; Schema: public; Owner: grc_user
+--
+
+CREATE TYPE public.vmrisklevel AS ENUM (
+    'low',
+    'medium',
+    'high',
+    'critical'
+);
+
+
+ALTER TYPE public.vmrisklevel OWNER TO grc_user;
+
+--
+-- TOC entry 916 (class 1247 OID 17280)
+-- Name: vmstatus; Type: TYPE; Schema: public; Owner: grc_user
+--
+
+CREATE TYPE public.vmstatus AS ENUM (
+    'running',
+    'stopped',
+    'maintenance',
+    'error'
+);
+
+
+ALTER TYPE public.vmstatus OWNER TO grc_user;
+
+SET default_tablespace = '';
+
+SET default_table_access_method = heap;
+
+--
+-- TOC entry 250 (class 1259 OID 17771)
+-- Name: action_risk_mapping; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.action_risk_mapping (
+    id integer NOT NULL,
+    action_id integer NOT NULL,
+    risk_id integer NOT NULL,
+    created_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.action_risk_mapping OWNER TO grc_user;
+
+--
+-- TOC entry 249 (class 1259 OID 17770)
+-- Name: action_risk_mapping_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.action_risk_mapping_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.action_risk_mapping_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5506 (class 0 OID 0)
+-- Dependencies: 249
+-- Name: action_risk_mapping_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.action_risk_mapping_id_seq OWNED BY public.action_risk_mapping.id;
+
+
+--
+-- TOC entry 226 (class 1259 OID 17396)
+-- Name: assets; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.assets (
+    id integer NOT NULL,
+    asset_type character varying(100) NOT NULL,
+    name character varying(255) NOT NULL,
+    description text,
+    location character varying(255),
+    criticality character varying(50) NOT NULL,
+    owner_id integer,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.assets OWNER TO grc_user;
+
+--
+-- TOC entry 225 (class 1259 OID 17395)
+-- Name: assets_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.assets_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.assets_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5507 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: assets_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.assets_id_seq OWNED BY public.assets.id;
+
+
+--
+-- TOC entry 238 (class 1259 OID 17592)
+-- Name: attachments; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.attachments (
+    id integer NOT NULL,
+    file_name character varying(500) NOT NULL,
+    file_size bigint NOT NULL,
+    file_type character varying(100),
+    storage_path character varying(1000) NOT NULL,
+    entity_type character varying(100) NOT NULL,
+    entity_id integer NOT NULL,
+    uploaded_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.attachments OWNER TO grc_user;
+
+--
+-- TOC entry 237 (class 1259 OID 17591)
+-- Name: attachments_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.attachments_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.attachments_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5508 (class 0 OID 0)
+-- Dependencies: 237
+-- Name: attachments_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.attachments_id_seq OWNED BY public.attachments.id;
+
+
+--
+-- TOC entry 266 (class 1259 OID 18012)
+-- Name: audit_plans; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.audit_plans (
+    id integer NOT NULL,
+    program_id integer NOT NULL,
+    audit_area character varying(200) NOT NULL,
+    audit_type character varying(50) NOT NULL,
+    planned_date date,
+    actual_date date,
+    lead_auditor_id integer,
+    team_members text,
+    status character varying(50) NOT NULL,
+    findings_count integer,
+    report_url character varying(500),
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.audit_plans OWNER TO grc_user;
+
+--
+-- TOC entry 265 (class 1259 OID 18011)
+-- Name: audit_plans_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.audit_plans_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.audit_plans_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5509 (class 0 OID 0)
+-- Dependencies: 265
+-- Name: audit_plans_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.audit_plans_id_seq OWNED BY public.audit_plans.id;
+
+
+--
+-- TOC entry 260 (class 1259 OID 17915)
+-- Name: audit_programs; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.audit_programs (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    audit_year integer NOT NULL,
+    frequency character varying(50) NOT NULL,
+    scope text,
+    status character varying(50) NOT NULL,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.audit_programs OWNER TO grc_user;
+
+--
+-- TOC entry 259 (class 1259 OID 17914)
+-- Name: audit_programs_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.audit_programs_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.audit_programs_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5510 (class 0 OID 0)
+-- Dependencies: 259
+-- Name: audit_programs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.audit_programs_id_seq OWNED BY public.audit_programs.id;
+
+
+--
+-- TOC entry 272 (class 1259 OID 18142)
+-- Name: backup_logs; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.backup_logs (
+    id integer NOT NULL,
+    backup_id integer NOT NULL,
+    operation_date timestamp without time zone NOT NULL,
+    status public.backuplogstatus NOT NULL,
+    technician_name character varying(255),
+    notes text,
+    created_at timestamp without time zone
+);
+
+
+ALTER TABLE public.backup_logs OWNER TO grc_user;
+
+--
+-- TOC entry 5511 (class 0 OID 0)
+-- Dependencies: 272
+-- Name: COLUMN backup_logs.backup_id; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backup_logs.backup_id IS 'Hangi yedekleme tanımına ait';
+
+
+--
+-- TOC entry 5512 (class 0 OID 0)
+-- Dependencies: 272
+-- Name: COLUMN backup_logs.operation_date; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backup_logs.operation_date IS 'Yedekleme işleminin gerçekleştiği tarih/saat';
+
+
+--
+-- TOC entry 5513 (class 0 OID 0)
+-- Dependencies: 272
+-- Name: COLUMN backup_logs.status; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backup_logs.status IS 'Başarılı / Başarısız / Atlandı / Devam Ediyor';
+
+
+--
+-- TOC entry 5514 (class 0 OID 0)
+-- Dependencies: 272
+-- Name: COLUMN backup_logs.technician_name; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backup_logs.technician_name IS 'İşlemi gerçekleştiren teknisyen';
+
+
+--
+-- TOC entry 5515 (class 0 OID 0)
+-- Dependencies: 272
+-- Name: COLUMN backup_logs.notes; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backup_logs.notes IS 'Hata mesajı, açıklama vb.';
+
+
+--
+-- TOC entry 271 (class 1259 OID 18141)
+-- Name: backup_logs_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.backup_logs_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.backup_logs_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5516 (class 0 OID 0)
+-- Dependencies: 271
+-- Name: backup_logs_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.backup_logs_id_seq OWNED BY public.backup_logs.id;
+
+
+--
+-- TOC entry 234 (class 1259 OID 17548)
+-- Name: backups; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.backups (
+    id integer NOT NULL,
+    classification_code integer NOT NULL,
+    classification_name public.classificationname NOT NULL,
+    server_name character varying(255) NOT NULL,
+    ip_address character varying(45),
+    backup_type public.backuptype NOT NULL,
+    backup_target_server character varying(255),
+    retention_period_days integer,
+    frequency public.backupfrequency NOT NULL,
+    location character varying(500),
+    responsible_person character varying(255),
+    description text,
+    created_by integer NOT NULL,
+    created_at timestamp without time zone,
+    updated_at timestamp without time zone
+);
+
+
+ALTER TABLE public.backups OWNER TO grc_user;
+
+--
+-- TOC entry 5517 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: COLUMN backups.classification_code; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backups.classification_code IS '2, 3, 4 veya 5';
+
+
+--
+-- TOC entry 5518 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: COLUMN backups.backup_target_server; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backups.backup_target_server IS 'Yedeklendiği sunucu';
+
+
+--
+-- TOC entry 5519 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: COLUMN backups.retention_period_days; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backups.retention_period_days IS 'Saklama süresi (gün)';
+
+
+--
+-- TOC entry 5520 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: COLUMN backups.location; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backups.location IS 'Fiziksel veya mantıksal lokasyon';
+
+
+--
+-- TOC entry 5521 (class 0 OID 0)
+-- Dependencies: 234
+-- Name: COLUMN backups.responsible_person; Type: COMMENT; Schema: public; Owner: grc_user
+--
+
+COMMENT ON COLUMN public.backups.responsible_person IS 'Sorumlu kişi';
+
+
+--
+-- TOC entry 233 (class 1259 OID 17547)
+-- Name: backups_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.backups_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.backups_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5522 (class 0 OID 0)
+-- Dependencies: 233
+-- Name: backups_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.backups_id_seq OWNED BY public.backups.id;
+
+
+--
+-- TOC entry 254 (class 1259 OID 17832)
+-- Name: external_issues; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.external_issues (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    category character varying(50) NOT NULL,
+    impact_level character varying(50) NOT NULL,
+    status character varying(50) NOT NULL,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.external_issues OWNER TO grc_user;
+
+--
+-- TOC entry 253 (class 1259 OID 17831)
+-- Name: external_issues_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.external_issues_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.external_issues_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5523 (class 0 OID 0)
+-- Dependencies: 253
+-- Name: external_issues_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.external_issues_id_seq OWNED BY public.external_issues.id;
+
+
+--
+-- TOC entry 248 (class 1259 OID 17740)
+-- Name: finding_risk_mapping; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.finding_risk_mapping (
+    id integer NOT NULL,
+    finding_id integer NOT NULL,
+    risk_id integer NOT NULL,
+    created_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.finding_risk_mapping OWNER TO grc_user;
+
+--
+-- TOC entry 247 (class 1259 OID 17739)
+-- Name: finding_risk_mapping_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.finding_risk_mapping_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.finding_risk_mapping_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5524 (class 0 OID 0)
+-- Dependencies: 247
+-- Name: finding_risk_mapping_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.finding_risk_mapping_id_seq OWNED BY public.finding_risk_mapping.id;
+
+
+--
+-- TOC entry 232 (class 1259 OID 17510)
+-- Name: findings; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.findings (
+    id integer NOT NULL,
+    audit_type character varying(50) NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    severity character varying(50) NOT NULL,
+    status character varying(50) NOT NULL,
+    responsible_user_id integer,
+    closure_deadline date,
+    closure_date date,
+    closure_evidence text,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    pgadmin_no character varying(100),
+    audit_code character varying(100),
+    record_key character varying(100),
+    it_category character varying(255),
+    finding_category character varying(255),
+    finding_risk text,
+    recommendation text,
+    action text,
+    risk_action_owner character varying(500),
+    other_stakeholders text,
+    related_unit character varying(255),
+    risk_level character varying(50),
+    deadline_group character varying(100),
+    record_app_status character varying(255),
+    completion_status character varying(100),
+    completion_rate double precision,
+    completion_date date,
+    last_audit_period character varying(100),
+    deadline_day_perf character varying(100),
+    related_jira character varying(500),
+    it_team_comments text,
+    meeting_notes text,
+    previous_notes text,
+    business_unit_comments text,
+    audit character varying(100),
+    code character varying(100)
+);
+
+
+ALTER TABLE public.findings OWNER TO grc_user;
+
+--
+-- TOC entry 231 (class 1259 OID 17509)
+-- Name: findings_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.findings_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.findings_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5525 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: findings_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.findings_id_seq OWNED BY public.findings.id;
+
+
+--
+-- TOC entry 274 (class 1259 OID 18164)
+-- Name: incidents; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.incidents (
+    id integer NOT NULL,
+    incident_type character varying(100) NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    severity character varying(50) NOT NULL,
+    status character varying(50) NOT NULL,
+    reported_by integer,
+    assigned_to integer,
+    response_team text,
+    resolution_notes text,
+    resolved_at timestamp without time zone,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.incidents OWNER TO grc_user;
+
+--
+-- TOC entry 273 (class 1259 OID 18163)
+-- Name: incidents_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.incidents_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.incidents_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5526 (class 0 OID 0)
+-- Dependencies: 273
+-- Name: incidents_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.incidents_id_seq OWNED BY public.incidents.id;
+
+
+--
+-- TOC entry 252 (class 1259 OID 17803)
+-- Name: internal_issues; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.internal_issues (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    category character varying(50) NOT NULL,
+    impact_level character varying(50) NOT NULL,
+    status character varying(50) NOT NULL,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.internal_issues OWNER TO grc_user;
+
+--
+-- TOC entry 251 (class 1259 OID 17802)
+-- Name: internal_issues_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.internal_issues_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.internal_issues_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5527 (class 0 OID 0)
+-- Dependencies: 251
+-- Name: internal_issues_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.internal_issues_id_seq OWNED BY public.internal_issues.id;
+
+
+--
+-- TOC entry 264 (class 1259 OID 17979)
+-- Name: isms_objectives; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.isms_objectives (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    category character varying(50) NOT NULL,
+    target_value double precision,
+    current_value double precision,
+    unit character varying(50),
+    target_date date,
+    owner_id integer,
+    status character varying(50) NOT NULL,
+    progress_percentage double precision,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.isms_objectives OWNER TO grc_user;
+
+--
+-- TOC entry 263 (class 1259 OID 17978)
+-- Name: isms_objectives_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.isms_objectives_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.isms_objectives_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5528 (class 0 OID 0)
+-- Dependencies: 263
+-- Name: isms_objectives_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.isms_objectives_id_seq OWNED BY public.isms_objectives.id;
+
+
+--
+-- TOC entry 258 (class 1259 OID 17889)
+-- Name: isms_scope; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.isms_scope (
+    id integer NOT NULL,
+    scope_statement text NOT NULL,
+    included_locations text,
+    included_departments text,
+    included_processes text,
+    excluded_areas text,
+    exclusion_justification text,
+    boundaries text,
+    is_active boolean,
+    effective_date character varying(50),
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.isms_scope OWNER TO grc_user;
+
+--
+-- TOC entry 257 (class 1259 OID 17888)
+-- Name: isms_scope_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.isms_scope_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.isms_scope_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5529 (class 0 OID 0)
+-- Dependencies: 257
+-- Name: isms_scope_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.isms_scope_id_seq OWNED BY public.isms_scope.id;
+
+
+--
+-- TOC entry 270 (class 1259 OID 18092)
+-- Name: kpi_measurements; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.kpi_measurements (
+    id integer NOT NULL,
+    kpi_id integer NOT NULL,
+    measurement_date date NOT NULL,
+    value double precision NOT NULL,
+    notes text,
+    measured_by_id integer,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.kpi_measurements OWNER TO grc_user;
+
+--
+-- TOC entry 269 (class 1259 OID 18091)
+-- Name: kpi_measurements_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.kpi_measurements_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.kpi_measurements_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5530 (class 0 OID 0)
+-- Dependencies: 269
+-- Name: kpi_measurements_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.kpi_measurements_id_seq OWNED BY public.kpi_measurements.id;
+
+
+--
+-- TOC entry 268 (class 1259 OID 18051)
+-- Name: kpis; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.kpis (
+    id integer NOT NULL,
+    objective_id integer,
+    name character varying(200) NOT NULL,
+    description text,
+    category character varying(50) NOT NULL,
+    measurement_unit character varying(50) NOT NULL,
+    measurement_frequency character varying(50) NOT NULL,
+    target_value double precision NOT NULL,
+    current_value double precision,
+    threshold_min double precision,
+    threshold_max double precision,
+    data_source character varying(200),
+    responsible_person_id integer,
+    status character varying(50) NOT NULL,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.kpis OWNER TO grc_user;
+
+--
+-- TOC entry 267 (class 1259 OID 18050)
+-- Name: kpis_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.kpis_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.kpis_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5531 (class 0 OID 0)
+-- Dependencies: 267
+-- Name: kpis_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.kpis_id_seq OWNED BY public.kpis.id;
+
+
+--
+-- TOC entry 230 (class 1259 OID 17474)
+-- Name: mitigation_actions; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.mitigation_actions (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    status character varying(50) NOT NULL,
+    priority character varying(50) NOT NULL,
+    assignee_id integer,
+    due_date date,
+    completion_date date,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.mitigation_actions OWNER TO grc_user;
+
+--
+-- TOC entry 229 (class 1259 OID 17473)
+-- Name: mitigation_actions_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.mitigation_actions_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.mitigation_actions_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5532 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: mitigation_actions_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.mitigation_actions_id_seq OWNED BY public.mitigation_actions.id;
+
+
+--
+-- TOC entry 224 (class 1259 OID 17356)
+-- Name: policies; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.policies (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    version character varying(20) NOT NULL,
+    status character varying(50) NOT NULL,
+    policy_owner_id integer,
+    effective_date date,
+    review_date date,
+    parent_policy_id integer,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    no character varying(100),
+    unit character varying(255),
+    document_type character varying(255),
+    qdms_code character varying(255),
+    document_name character varying(500),
+    qdms_owner character varying(255),
+    qdms_document character varying(500),
+    publish_rev_date character varying(100),
+    distribution text
+);
+
+
+ALTER TABLE public.policies OWNER TO grc_user;
+
+--
+-- TOC entry 223 (class 1259 OID 17355)
+-- Name: policies_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.policies_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.policies_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5533 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: policies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.policies_id_seq OWNED BY public.policies.id;
+
+
+--
+-- TOC entry 246 (class 1259 OID 17709)
+-- Name: policy_regulation_mapping; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.policy_regulation_mapping (
+    id integer NOT NULL,
+    policy_id integer NOT NULL,
+    regulation_id integer NOT NULL,
+    created_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.policy_regulation_mapping OWNER TO grc_user;
+
+--
+-- TOC entry 245 (class 1259 OID 17708)
+-- Name: policy_regulation_mapping_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.policy_regulation_mapping_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.policy_regulation_mapping_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5534 (class 0 OID 0)
+-- Dependencies: 245
+-- Name: policy_regulation_mapping_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.policy_regulation_mapping_id_seq OWNED BY public.policy_regulation_mapping.id;
+
+
+--
+-- TOC entry 222 (class 1259 OID 17323)
+-- Name: regulations; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.regulations (
+    id integer NOT NULL,
+    framework_name character varying(100) NOT NULL,
+    article_number character varying(50) NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    compliance_status character varying(50) NOT NULL,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.regulations OWNER TO grc_user;
+
+--
+-- TOC entry 221 (class 1259 OID 17322)
+-- Name: regulations_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.regulations_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.regulations_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5535 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: regulations_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.regulations_id_seq OWNED BY public.regulations.id;
+
+
+--
+-- TOC entry 244 (class 1259 OID 17678)
+-- Name: risk_asset_mapping; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.risk_asset_mapping (
+    id integer NOT NULL,
+    risk_id integer NOT NULL,
+    asset_id integer NOT NULL,
+    created_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.risk_asset_mapping OWNER TO grc_user;
+
+--
+-- TOC entry 243 (class 1259 OID 17677)
+-- Name: risk_asset_mapping_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.risk_asset_mapping_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.risk_asset_mapping_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5536 (class 0 OID 0)
+-- Dependencies: 243
+-- Name: risk_asset_mapping_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.risk_asset_mapping_id_seq OWNED BY public.risk_asset_mapping.id;
+
+
+--
+-- TOC entry 242 (class 1259 OID 17647)
+-- Name: risk_policy_mapping; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.risk_policy_mapping (
+    id integer NOT NULL,
+    risk_id integer NOT NULL,
+    policy_id integer NOT NULL,
+    created_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.risk_policy_mapping OWNER TO grc_user;
+
+--
+-- TOC entry 241 (class 1259 OID 17646)
+-- Name: risk_policy_mapping_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.risk_policy_mapping_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.risk_policy_mapping_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5537 (class 0 OID 0)
+-- Dependencies: 241
+-- Name: risk_policy_mapping_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.risk_policy_mapping_id_seq OWNED BY public.risk_policy_mapping.id;
+
+
+--
+-- TOC entry 240 (class 1259 OID 17616)
+-- Name: risk_regulation_mapping; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.risk_regulation_mapping (
+    id integer NOT NULL,
+    risk_id integer NOT NULL,
+    regulation_id integer NOT NULL,
+    created_by integer,
+    created_at timestamp with time zone DEFAULT now()
+);
+
+
+ALTER TABLE public.risk_regulation_mapping OWNER TO grc_user;
+
+--
+-- TOC entry 239 (class 1259 OID 17615)
+-- Name: risk_regulation_mapping_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.risk_regulation_mapping_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.risk_regulation_mapping_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5538 (class 0 OID 0)
+-- Dependencies: 239
+-- Name: risk_regulation_mapping_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.risk_regulation_mapping_id_seq OWNED BY public.risk_regulation_mapping.id;
+
+
+--
+-- TOC entry 228 (class 1259 OID 17432)
+-- Name: risks; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.risks (
+    id integer NOT NULL,
+    title character varying(500) NOT NULL,
+    description text,
+    threat character varying(500),
+    vulnerability character varying(500),
+    impact integer NOT NULL,
+    likelihood integer NOT NULL,
+    risk_score integer NOT NULL,
+    risk_level character varying(50) NOT NULL,
+    status character varying(50) NOT NULL,
+    owner_id integer,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL,
+    CONSTRAINT ck_risk_impact CHECK (((impact >= 1) AND (impact <= 5))),
+    CONSTRAINT ck_risk_likelihood CHECK (((likelihood >= 1) AND (likelihood <= 5)))
+);
+
+
+ALTER TABLE public.risks OWNER TO grc_user;
+
+--
+-- TOC entry 227 (class 1259 OID 17431)
+-- Name: risks_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.risks_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.risks_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5539 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: risks_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.risks_id_seq OWNED BY public.risks.id;
+
+
+--
+-- TOC entry 256 (class 1259 OID 17861)
+-- Name: stakeholders; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.stakeholders (
+    id integer NOT NULL,
+    name character varying(200) NOT NULL,
+    category character varying(50) NOT NULL,
+    requirements text,
+    expectations text,
+    influence_level character varying(50) NOT NULL,
+    contact_info character varying(500),
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.stakeholders OWNER TO grc_user;
+
+--
+-- TOC entry 255 (class 1259 OID 17860)
+-- Name: stakeholders_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.stakeholders_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.stakeholders_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5540 (class 0 OID 0)
+-- Dependencies: 255
+-- Name: stakeholders_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.stakeholders_id_seq OWNED BY public.stakeholders.id;
+
+
+--
+-- TOC entry 262 (class 1259 OID 17944)
+-- Name: statement_of_applicability; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.statement_of_applicability (
+    id integer NOT NULL,
+    control_id character varying(20) NOT NULL,
+    control_title character varying(500) NOT NULL,
+    control_description text,
+    category character varying(50) NOT NULL,
+    is_applicable boolean,
+    implementation_status character varying(50) NOT NULL,
+    justification text,
+    implementation_details text,
+    responsible_person_id integer,
+    last_review_date date,
+    created_by integer,
+    updated_by integer,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.statement_of_applicability OWNER TO grc_user;
+
+--
+-- TOC entry 261 (class 1259 OID 17943)
+-- Name: statement_of_applicability_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.statement_of_applicability_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.statement_of_applicability_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5541 (class 0 OID 0)
+-- Dependencies: 261
+-- Name: statement_of_applicability_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.statement_of_applicability_id_seq OWNED BY public.statement_of_applicability.id;
+
+
+--
+-- TOC entry 220 (class 1259 OID 17300)
+-- Name: users; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.users (
+    id integer NOT NULL,
+    username character varying(100) NOT NULL,
+    email character varying(255) NOT NULL,
+    password_hash character varying(255) NOT NULL,
+    full_name character varying(255),
+    role character varying(50) NOT NULL,
+    is_active boolean NOT NULL,
+    mfa_enabled boolean NOT NULL,
+    last_login_at timestamp with time zone,
+    created_at timestamp with time zone DEFAULT now() NOT NULL,
+    updated_at timestamp with time zone DEFAULT now() NOT NULL
+);
+
+
+ALTER TABLE public.users OWNER TO grc_user;
+
+--
+-- TOC entry 219 (class 1259 OID 17299)
+-- Name: users_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.users_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.users_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5542 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: users_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.users_id_seq OWNED BY public.users.id;
+
+
+--
+-- TOC entry 236 (class 1259 OID 17571)
+-- Name: virtual_machines; Type: TABLE; Schema: public; Owner: grc_user
+--
+
+CREATE TABLE public.virtual_machines (
+    id integer NOT NULL,
+    vm_name character varying(255) NOT NULL,
+    server_name character varying(255) NOT NULL,
+    operating_system character varying(255) NOT NULL,
+    cpu_info character varying(100),
+    ram_info character varying(100),
+    ip_address character varying(45),
+    last_update_date date,
+    last_backup_date date,
+    status public.vmstatus,
+    risk_level public.vmrisklevel,
+    description text,
+    created_by integer NOT NULL,
+    created_at timestamp without time zone,
+    updated_at timestamp without time zone
+);
+
+
+ALTER TABLE public.virtual_machines OWNER TO grc_user;
+
+--
+-- TOC entry 235 (class 1259 OID 17570)
+-- Name: virtual_machines_id_seq; Type: SEQUENCE; Schema: public; Owner: grc_user
+--
+
+CREATE SEQUENCE public.virtual_machines_id_seq
+    AS integer
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+ALTER SEQUENCE public.virtual_machines_id_seq OWNER TO grc_user;
+
+--
+-- TOC entry 5543 (class 0 OID 0)
+-- Dependencies: 235
+-- Name: virtual_machines_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: grc_user
+--
+
+ALTER SEQUENCE public.virtual_machines_id_seq OWNED BY public.virtual_machines.id;
+
+
+--
+-- TOC entry 5044 (class 2604 OID 17774)
+-- Name: action_risk_mapping id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.action_risk_mapping ALTER COLUMN id SET DEFAULT nextval('public.action_risk_mapping_id_seq'::regclass);
+
+
+--
+-- TOC entry 5018 (class 2604 OID 17399)
+-- Name: assets id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.assets ALTER COLUMN id SET DEFAULT nextval('public.assets_id_seq'::regclass);
+
+
+--
+-- TOC entry 5032 (class 2604 OID 17595)
+-- Name: attachments id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.attachments ALTER COLUMN id SET DEFAULT nextval('public.attachments_id_seq'::regclass);
+
+
+--
+-- TOC entry 5067 (class 2604 OID 18015)
+-- Name: audit_plans id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_plans ALTER COLUMN id SET DEFAULT nextval('public.audit_plans_id_seq'::regclass);
+
+
+--
+-- TOC entry 5058 (class 2604 OID 17918)
+-- Name: audit_programs id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_programs ALTER COLUMN id SET DEFAULT nextval('public.audit_programs_id_seq'::regclass);
+
+
+--
+-- TOC entry 5076 (class 2604 OID 18145)
+-- Name: backup_logs id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.backup_logs ALTER COLUMN id SET DEFAULT nextval('public.backup_logs_id_seq'::regclass);
+
+
+--
+-- TOC entry 5030 (class 2604 OID 17551)
+-- Name: backups id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.backups ALTER COLUMN id SET DEFAULT nextval('public.backups_id_seq'::regclass);
+
+
+--
+-- TOC entry 5049 (class 2604 OID 17835)
+-- Name: external_issues id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.external_issues ALTER COLUMN id SET DEFAULT nextval('public.external_issues_id_seq'::regclass);
+
+
+--
+-- TOC entry 5042 (class 2604 OID 17743)
+-- Name: finding_risk_mapping id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.finding_risk_mapping ALTER COLUMN id SET DEFAULT nextval('public.finding_risk_mapping_id_seq'::regclass);
+
+
+--
+-- TOC entry 5027 (class 2604 OID 17513)
+-- Name: findings id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.findings ALTER COLUMN id SET DEFAULT nextval('public.findings_id_seq'::regclass);
+
+
+--
+-- TOC entry 5077 (class 2604 OID 18167)
+-- Name: incidents id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.incidents ALTER COLUMN id SET DEFAULT nextval('public.incidents_id_seq'::regclass);
+
+
+--
+-- TOC entry 5046 (class 2604 OID 17806)
+-- Name: internal_issues id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.internal_issues ALTER COLUMN id SET DEFAULT nextval('public.internal_issues_id_seq'::regclass);
+
+
+--
+-- TOC entry 5064 (class 2604 OID 17982)
+-- Name: isms_objectives id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_objectives ALTER COLUMN id SET DEFAULT nextval('public.isms_objectives_id_seq'::regclass);
+
+
+--
+-- TOC entry 5055 (class 2604 OID 17892)
+-- Name: isms_scope id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_scope ALTER COLUMN id SET DEFAULT nextval('public.isms_scope_id_seq'::regclass);
+
+
+--
+-- TOC entry 5073 (class 2604 OID 18095)
+-- Name: kpi_measurements id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpi_measurements ALTER COLUMN id SET DEFAULT nextval('public.kpi_measurements_id_seq'::regclass);
+
+
+--
+-- TOC entry 5070 (class 2604 OID 18054)
+-- Name: kpis id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpis ALTER COLUMN id SET DEFAULT nextval('public.kpis_id_seq'::regclass);
+
+
+--
+-- TOC entry 5024 (class 2604 OID 17477)
+-- Name: mitigation_actions id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.mitigation_actions ALTER COLUMN id SET DEFAULT nextval('public.mitigation_actions_id_seq'::regclass);
+
+
+--
+-- TOC entry 5015 (class 2604 OID 17359)
+-- Name: policies id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policies ALTER COLUMN id SET DEFAULT nextval('public.policies_id_seq'::regclass);
+
+
+--
+-- TOC entry 5040 (class 2604 OID 17712)
+-- Name: policy_regulation_mapping id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policy_regulation_mapping ALTER COLUMN id SET DEFAULT nextval('public.policy_regulation_mapping_id_seq'::regclass);
+
+
+--
+-- TOC entry 5012 (class 2604 OID 17326)
+-- Name: regulations id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.regulations ALTER COLUMN id SET DEFAULT nextval('public.regulations_id_seq'::regclass);
+
+
+--
+-- TOC entry 5038 (class 2604 OID 17681)
+-- Name: risk_asset_mapping id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_asset_mapping ALTER COLUMN id SET DEFAULT nextval('public.risk_asset_mapping_id_seq'::regclass);
+
+
+--
+-- TOC entry 5036 (class 2604 OID 17650)
+-- Name: risk_policy_mapping id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_policy_mapping ALTER COLUMN id SET DEFAULT nextval('public.risk_policy_mapping_id_seq'::regclass);
+
+
+--
+-- TOC entry 5034 (class 2604 OID 17619)
+-- Name: risk_regulation_mapping id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_regulation_mapping ALTER COLUMN id SET DEFAULT nextval('public.risk_regulation_mapping_id_seq'::regclass);
+
+
+--
+-- TOC entry 5021 (class 2604 OID 17435)
+-- Name: risks id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risks ALTER COLUMN id SET DEFAULT nextval('public.risks_id_seq'::regclass);
+
+
+--
+-- TOC entry 5052 (class 2604 OID 17864)
+-- Name: stakeholders id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.stakeholders ALTER COLUMN id SET DEFAULT nextval('public.stakeholders_id_seq'::regclass);
+
+
+--
+-- TOC entry 5061 (class 2604 OID 17947)
+-- Name: statement_of_applicability id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.statement_of_applicability ALTER COLUMN id SET DEFAULT nextval('public.statement_of_applicability_id_seq'::regclass);
+
+
+--
+-- TOC entry 5009 (class 2604 OID 17303)
+-- Name: users id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_id_seq'::regclass);
+
+
+--
+-- TOC entry 5031 (class 2604 OID 17574)
+-- Name: virtual_machines id; Type: DEFAULT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.virtual_machines ALTER COLUMN id SET DEFAULT nextval('public.virtual_machines_id_seq'::regclass);
+
+
+--
+-- TOC entry 5475 (class 0 OID 17771)
+-- Dependencies: 250
+-- Data for Name: action_risk_mapping; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.action_risk_mapping (id, action_id, risk_id, created_by, created_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5451 (class 0 OID 17396)
+-- Dependencies: 226
+-- Data for Name: assets; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.assets (id, asset_type, name, description, location, criticality, owner_id, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	server	OYAK-DB-001	Ana veritabanı sunucusu	İstanbul DC	critical	2	1	\N	2026-07-09 09:17:09.24085+03	2026-07-09 09:17:09.24085+03
+2	scada	SCADA-FABRIKA-01	Çimento üretim kontrol sistemi	Niğde Fabrika	critical	2	1	\N	2026-07-09 09:17:09.24085+03	2026-07-09 09:17:09.24085+03
+3	software	SAP ERP	Kurumsal kaynak planlama	Cloud	high	2	1	\N	2026-07-09 09:17:09.24085+03	2026-07-09 09:17:09.24085+03
+4	network_device	CORE-SW-01	Merkez omurga anahtarı	İstanbul DC	high	2	1	\N	2026-07-09 09:17:09.24085+03	2026-07-09 09:17:09.24085+03
+5	data	HR Veritabanı	Çalışan kişisel verileri	İstanbul DC	critical	2	1	\N	2026-07-09 09:17:09.24085+03	2026-07-09 09:17:09.24085+03
+\.
+
+
+--
+-- TOC entry 5463 (class 0 OID 17592)
+-- Dependencies: 238
+-- Data for Name: attachments; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.attachments (id, file_name, file_size, file_type, storage_path, entity_type, entity_id, uploaded_by, created_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5491 (class 0 OID 18012)
+-- Dependencies: 266
+-- Data for Name: audit_plans; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.audit_plans (id, program_id, audit_area, audit_type, planned_date, actual_date, lead_auditor_id, team_members, status, findings_count, report_url, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	1	Erişim Kontrolü (A.5, A.8)	internal	2026-03-15	\N	3	\N	completed	2	\N	2	\N	2026-07-09 13:04:52.460413+03	2026-07-09 13:04:52.460413+03
+2	1	Varlık Yönetimi (A.5)	internal	2026-05-20	\N	3	\N	in_progress	0	\N	2	\N	2026-07-09 13:04:52.460413+03	2026-07-09 13:04:52.460413+03
+3	1	Operasyonel Güvenlik (A.8)	internal	2026-07-10	\N	3	\N	planned	0	\N	2	\N	2026-07-09 13:04:52.460413+03	2026-07-09 13:04:52.460413+03
+4	1	İletişim Güvenliği (A.8)	internal	2026-09-25	\N	3	\N	planned	0	\N	2	\N	2026-07-09 13:04:52.460413+03	2026-07-09 13:04:52.460413+03
+5	1	Olay Yönetimi (A.6)	internal	2026-11-15	\N	3	\N	planned	0	\N	2	\N	2026-07-09 13:04:52.460413+03	2026-07-09 13:04:52.460413+03
+\.
+
+
+--
+-- TOC entry 5485 (class 0 OID 17915)
+-- Dependencies: 260
+-- Data for Name: audit_programs; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.audit_programs (id, title, description, audit_year, frequency, scope, status, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	2026 Yılı İç Denetim Programı	ISO 27001 BGYS iç denetim programı - tüm kontroller kapsam içi	2026	annual	Tüm BGYS kapsamı (İstanbul GM + Niğde + Ankara fabrikaları)	in_progress	2	2	2026-07-09 13:04:52.451954+03	2026-07-09 13:04:52.451954+03
+\.
+
+
+--
+-- TOC entry 5497 (class 0 OID 18142)
+-- Dependencies: 272
+-- Data for Name: backup_logs; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.backup_logs (id, backup_id, operation_date, status, technician_name, notes, created_at) FROM stdin;
+1	1	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+2	2	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+3	6	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.hourly, Eşik: 0.1 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+4	11	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.weekly, Eşik: 7.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+5	12	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+6	13	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+7	16	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+8	17	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+9	18	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.weekly, Eşik: 7.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+10	19	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.weekly, Eşik: 7.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+11	20	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+12	21	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+13	22	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.daily, Eşik: 1.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+14	23	2026-07-10 10:46:48.007045	skipped	Sistem (Otomatik Kontrol)	Son yedekleme eşik süresini aştı. Beklenen sıklık: BackupFrequency.weekly, Eşik: 7.0 gün. Son log: Hiç yok.	2026-07-10 07:46:48.433969
+15	23	2026-07-10 11:30:15.698	running	Admin Kullanıcı	uukjkkk	2026-07-10 08:30:16.270087
+16	23	2026-07-10 11:31:01.464	success	Admin Kullanıcı	kjkjkj	2026-07-10 08:31:01.54585
+17	17	2026-07-10 16:44:12.658	success	Admin Kullanıcı	k	2026-07-10 13:44:13.303617
+18	23	2026-07-13 09:55:33.032	success	Admin Kullanıcı	\N	2026-07-13 06:55:33.178622
+19	20	2026-07-13 09:56:48.76	success	Admin Kullanıcı	\N	2026-07-13 06:56:49.195017
+20	22	2026-07-13 09:58:05.664	running	Admin Kullanıcı	\N	2026-07-13 06:58:06.101489
+21	23	2026-07-13 09:58:42.258	failed	Admin Kullanıcı	\N	2026-07-13 06:58:42.350879
+22	16	2026-07-13 14:07:08.958	success	Admin Kullanıcı	\N	2026-07-13 11:07:09.608837
+23	11	2026-07-13 14:08:08.776	failed	Admin Kullanıcı	\N	2026-07-13 11:08:09.251196
+24	2	2026-07-13 14:08:37.047	success	Admin Kullanıcı	\N	2026-07-13 11:08:37.248297
+25	37	2026-07-13 15:14:39.522	success	Admin Kullanıcı	\N	2026-07-13 12:14:47.200908
+26	24	2026-07-13 15:14:57.976	success	Admin Kullanıcı	\N	2026-07-13 12:14:58.814072
+27	16	2026-07-14 10:18:47.936126	success	Sistem (APScheduler)	Otomatik Excel sync (Güncellendi). Kaynak: backups.xlsx	2026-07-14 07:18:48.198672
+\.
+
+
+--
+-- TOC entry 5459 (class 0 OID 17548)
+-- Dependencies: 234
+-- Data for Name: backups; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.backups (id, classification_code, classification_name, server_name, ip_address, backup_type, backup_target_server, retention_period_days, frequency, location, responsible_person, description, created_by, created_at, updated_at) FROM stdin;
+1	5	very_high	SAP-ERP-01	192.168.1.10	veeam_backup	VEEAM-SERVER-01	365	daily	İstanbul Veri Merkezi - Rack A5	Ahmet Yılmaz	\N	2	2026-07-09 06:17:09.304814	2026-07-09 06:17:09.304814
+2	4	high	HR-DB-01	192.168.1.15	azure_backup	Azure Backup Vault	180	daily	Azure West Europe	Mehmet Demir	\N	2	2026-07-09 06:17:09.304814	2026-07-09 06:17:09.304814
+6	5	very_high	MAIL-SERVER-01	192.168.1.5	commvault	COMMVAULT-01	730	hourly	İstanbul Veri Merkezi - Rack A1	Zeynep Aydın	\N	2	2026-07-09 06:17:09.304814	2026-07-09 06:17:09.304814
+11	3	medium	FILE-SRV-01	192.168.10.25	azure_backup	BACKUP-SRV-02	90	weekly	İstanbul Veri Merkezi	Ayşe Çelik	\N	1	2026-07-10 06:17:36.107529	2026-07-10 06:17:36.107529
+12	2	low	TEST-SRV-01	192.168.10.30	azure_backup	BACKUP-SRV-03	30	daily	İzmir Ofisi	Burak Şahin	\N	1	2026-07-10 06:17:36.107529	2026-07-10 06:17:36.107529
+13	3	high	MAIL-SRV-01	192.168.10.35	azure_backup	BACKUP-SRV-01	365	daily	İstanbul Veri Merkezi	Zeynep Arslan	\N	1	2026-07-10 06:17:36.107529	2026-07-10 06:17:36.107529
+17	2	medium	WEB-SRV-01	192.168.10.15	azure_backup	BACKUP-SRV-01	90	daily	İstanbul Veri Merkezi	Elif Kaya	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+18	2	high	ERP-SRV-01	192.168.10.20	azure_backup	BACKUP-SRV-02	180	weekly	Ankara DR Merkezi	Mehmet Demir	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+19	3	medium	FILE-SRV-01	192.168.10.25	azure_backup	BACKUP-SRV-02	90	weekly	İstanbul Veri Merkezi	Ayşe Çelik	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+20	2	low	TEST-SRV-01	192.168.10.30	azure_backup	BACKUP-SRV-03	30	daily	İzmir Ofisi	Burak Şahin	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+21	3	high	MAIL-SRV-01	192.168.10.35	azure_backup	BACKUP-SRV-01	365	daily	İstanbul Veri Merkezi	Zeynep Arslan	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+22	4	high	APP-SRV-01	192.168.10.40	azure_backup	BACKUP-SRV-03	60	daily	Ankara DR Merkezi	Can Yıldız	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+23	4	high	CRM-SRV-01	192.168.10.45	azure_backup	BACKUP-SRV-02	90	weekly	İstanbul Veri Merkezi	Derya Kılıç	\N	1	2026-07-10 06:24:21.479426	2026-07-10 06:24:21.479426
+24	4	high	APP-SRV-01	192.168.10.40	azure_backup	BACKUP-SRV-03	60	daily	Ankara DR Merkezi	Can Yıldız	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+25	4	high	CRM-SRV-01	192.168.10.45	azure_backup	BACKUP-SRV-02	90	weekly	İstanbul Veri Merkezi	Derya Kılıç	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+26	3	very_high	DB-SRV-01	192.168.10.10	azure_backup	BACKUP-SRV-01	365	daily	İstanbul Veri Merkezi	Ahmet Yılmaz	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+27	2	high	ERP-SRV-01	192.168.10.20	azure_backup	BACKUP-SRV-02	180	weekly	Ankara DR Merkezi	Mehmet Demir	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+28	3	medium	FILE-SRV-01	192.168.10.25	azure_backup	BACKUP-SRV-02	90	weekly	İstanbul Veri Merkezi	Ayşe Çelik	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+29	3	medium	FILE-SRV-01	192.168.10.25	azure_backup	BACKUP-SRV-02	90	weekly	İstanbul Veri Merkezi	Ayşe Çelik	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+30	4	high	HR-DB-01	192.168.1.15	azure_backup	Azure Backup Vault	180	daily	Azure West Europe	Mehmet Demir	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+31	5	very_high	MAIL-SERVER-01	192.168.1.5	commvault	COMMVAULT-01	730	hourly	İstanbul Veri Merkezi - Rack A1	Zeynep Aydın	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+32	3	high	MAIL-SRV-01	192.168.10.35	azure_backup	BACKUP-SRV-01	365	daily	İstanbul Veri Merkezi	Zeynep Arslan	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+33	3	high	MAIL-SRV-01	192.168.10.35	azure_backup	BACKUP-SRV-01	365	daily	İstanbul Veri Merkezi	Zeynep Arslan	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+34	5	very_high	SAP-ERP-01	192.168.1.10	veeam_backup	VEEAM-SERVER-01	365	daily	İstanbul Veri Merkezi - Rack A5	Ahmet Yılmaz	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+35	2	low	TEST-SRV-01	192.168.10.30	azure_backup	BACKUP-SRV-03	30	daily	İzmir Ofisi	Burak Şahin	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+36	2	low	TEST-SRV-01	192.168.10.30	azure_backup	BACKUP-SRV-03	30	daily	İzmir Ofisi	Burak Şahin	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+37	2	medium	WEB-SRV-01	192.168.10.15	azure_backup	BACKUP-SRV-01	90	daily	İstanbul Veri Merkezi	Elif Kaya	\N	1	2026-07-13 11:44:19.047052	2026-07-13 11:44:19.047052
+16	3	very_high	DB-SRV-01	192.168.10.10	azure_backup	BACKUP-SRV-01	365	daily	İstanbul Veri Merkezi	Ahmet Yılmaz	None	1	2026-07-10 06:24:21.479426	2026-07-14 07:18:48.155944
+\.
+
+
+--
+-- TOC entry 5479 (class 0 OID 17832)
+-- Dependencies: 254
+-- Data for Name: external_issues; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.external_issues (id, title, description, category, impact_level, status, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	KVKK ve GDPR uyum gereklilikleri	Veri koruma mevzuatı uyum zorunluluğu	legal	critical	active	2	\N	2026-07-09 13:04:52.427784+03	2026-07-09 13:04:52.427784+03
+2	Artan siber saldırı tehditleri	Sektörel ransomware saldırıları artışta	technological	critical	active	2	\N	2026-07-09 13:04:52.427784+03	2026-07-09 13:04:52.427784+03
+3	Tedarik zinciri riskleri	Üçüncü taraf güvenlik açıkları	market	high	active	2	\N	2026-07-09 13:04:52.427784+03	2026-07-09 13:04:52.427784+03
+\.
+
+
+--
+-- TOC entry 5473 (class 0 OID 17740)
+-- Dependencies: 248
+-- Data for Name: finding_risk_mapping; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.finding_risk_mapping (id, finding_id, risk_id, created_by, created_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5457 (class 0 OID 17510)
+-- Dependencies: 232
+-- Data for Name: findings; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.findings (id, audit_type, title, description, severity, status, responsible_user_id, closure_deadline, closure_date, closure_evidence, created_by, updated_by, created_at, updated_at, pgadmin_no, audit_code, record_key, it_category, finding_category, finding_risk, recommendation, action, risk_action_owner, other_stakeholders, related_unit, risk_level, deadline_group, record_app_status, completion_status, completion_rate, completion_date, last_audit_period, deadline_day_perf, related_jira, it_team_comments, meeting_notes, previous_notes, business_unit_comments, audit, code) FROM stdin;
+2	internal	Güncel Olmayan Sunucu	Web sunucusunda 45 gündür güvenlik yaması uygulanmamış	critical	in_progress	2	2026-07-16	\N	\N	3	\N	2026-07-09 10:49:13.795626+03	2026-07-09 10:49:13.795626+03	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+3	external	Yetkisiz USB Kullanımı	Personel USB belleklerinin kayıt dışı kullanımı tespit edildi	medium	open	4	2026-08-23	\N	\N	3	\N	2026-07-09 10:49:13.795626+03	2026-07-09 10:49:13.795626+03	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+4	internal	Log Yönetimi Eksikliği	Sistem loglarının merkezi olarak toplanmadığı görüldü	high	open	2	2026-09-07	\N	\N	3	\N	2026-07-09 10:49:13.795626+03	2026-07-09 10:49:13.795626+03	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+5	external	Yedekleme Test Eksikliği	Yedeklerin geri yükleme testleri yapılmamış	medium	in_progress	2	2026-08-08	\N	\N	3	\N	2026-07-09 10:49:13.795626+03	2026-07-09 10:49:13.795626+03	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+6	internal	Erişim Kontrol Listesi Güncellenmemiş	Sistemlerdeki kullanıcı yetkileri 6 aydır gözden geçirilmemiş	low	closed	4	2026-06-29	2026-07-04	Tüm kullanıcı yetkileri gözden geçirildi ve güncellendi	3	\N	2026-07-09 10:49:13.795626+03	2026-07-09 10:49:13.795626+03	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N	\N
+1	external	Şifre Politikası Uyumsuzluğu	Şifre karmaşıklık kuralları yeterince sıkı değile	high	open	2	2026-08-08	\N	\N	3	1	2026-07-09 10:49:13.795626+03	2026-07-13 13:38:44.622596+03	2	\N	e	\N	\N	\N	\N	\N	\N	\N	\N	\N	e	\N	\N	\N	\N	e	e	\N	\N	\N	\N	\N	e	2
+\.
+
+
+--
+-- TOC entry 5499 (class 0 OID 18164)
+-- Dependencies: 274
+-- Data for Name: incidents; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.incidents (id, incident_type, title, description, severity, status, reported_by, assigned_to, response_team, resolution_notes, resolved_at, created_by, updated_by, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5477 (class 0 OID 17803)
+-- Dependencies: 252
+-- Data for Name: internal_issues; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.internal_issues (id, title, description, category, impact_level, status, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	Siber güvenlik farkındalık seviyesi	Personelin siber güvenlik bilinci artırılmalı	culture	high	active	2	\N	2026-07-09 13:04:52.347742+03	2026-07-09 13:04:52.347742+03
+2	Kaynak kıtlığı - BT personeli	Siber güvenlik ekibi yetersiz	resources	critical	active	2	\N	2026-07-09 13:04:52.347742+03	2026-07-09 13:04:52.347742+03
+3	Eski teknoloji altyapısı	Bazı sistemler end-of-life aşamasında	technology	high	active	2	\N	2026-07-09 13:04:52.347742+03	2026-07-09 13:04:52.347742+03
+\.
+
+
+--
+-- TOC entry 5489 (class 0 OID 17979)
+-- Dependencies: 264
+-- Data for Name: isms_objectives; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.isms_objectives (id, title, description, category, target_value, current_value, unit, target_date, owner_id, status, progress_percentage, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	Siber olay müdahale süresini azaltma	Ortalama olay müdahale süresini 24 saatten 8 saate indirme	operational	8	18	hours	2026-12-31	2	in_progress	40	2	\N	2026-07-09 13:04:52.484879+03	2026-07-09 13:04:52.484879+03
+2	ISO 27001 uyumluluğu %100'e çıkarma	Tüm Ek A kontrollerin tam uygulanması	compliance	100	75	percentage	2026-12-31	2	in_progress	75	2	\N	2026-07-09 13:04:52.484879+03	2026-07-09 13:04:52.484879+03
+3	Personel farkındalık seviyesi artırma	Phishing test başarı oranını %95'e çıkarma	improvement	95	78	percentage	2026-06-30	2	in_progress	82	2	\N	2026-07-09 13:04:52.484879+03	2026-07-09 13:04:52.484879+03
+\.
+
+
+--
+-- TOC entry 5483 (class 0 OID 17889)
+-- Dependencies: 258
+-- Data for Name: isms_scope; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.isms_scope (id, scope_statement, included_locations, included_departments, included_processes, excluded_areas, exclusion_justification, boundaries, is_active, effective_date, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	OYAK Çimento A.Ş. Bilgi Güvenliği Yönetim Sistemi (BGYS), şirketin İstanbul Genel Müdürlük, Niğde ve Ankara fabrikalarındaki bilgi işlem altyapısı, ERP sistemleri, SCADA kontrol sistemleri ve ilgili iş süreçlerini kapsar.	İstanbul Genel Müdürlük, Niğde Fabrikası, Ankara Fabrikası	BT Departmanı, Siber Güvenlik Ekibi, Üretim IT, Finans IT, İnsan Kaynakları IT	ERP yönetimi, veri merkezi operasyonları, kullanıcı erişim yönetimi, yedekleme ve felaket kurtarma, SCADA güvenliği, network güvenliği, fiziksel güvenlik	Fabrika üretim süreçlerinin kendisi (sadece IT kontrol sistemleri dahil), Lojistik araç filosu (araç takip sistemi hariç)	Üretim süreçleri ISO 9001 kapsamında yönetilmektedir. Filo yönetimi outsource edilmiştir ve şirket kontrolü dışındadır.	Fiziksel: Genel Müdürlük veri merkezi, fabrika kontrol odaları. Network: Kurumsal WAN, DMZ, üretim VLAN'ları. Organizasyonel: IT ve siber güvenlik fonksiyonları.	t	2024-01-01	2	2	2026-07-09 13:04:52.445112+03	2026-07-09 13:04:52.445112+03
+\.
+
+
+--
+-- TOC entry 5495 (class 0 OID 18092)
+-- Dependencies: 270
+-- Data for Name: kpi_measurements; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.kpi_measurements (id, kpi_id, measurement_date, value, notes, measured_by_id, created_by, updated_by, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5493 (class 0 OID 18051)
+-- Dependencies: 268
+-- Data for Name: kpis; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.kpis (id, objective_id, name, description, category, measurement_unit, measurement_frequency, target_value, current_value, threshold_min, threshold_max, data_source, responsible_person_id, status, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	1	Ortalama Olay Müdahale Süresi	Siber olay tespit edildiğinde müdahale başlamasına kadar geçen süre	response_time	hours	monthly	8	18	0	12	SIEM ve Ticketing Sistemi	2	at_risk	2	\N	2026-07-09 13:04:52.4946+03	2026-07-09 13:04:52.4946+03
+2	2	Ek A Kontrol Uygulanma Oranı	ISO 27001 Ek A kontrollerinin uygulanma yüzdesi	compliance	percentage	quarterly	100	75	80	100	SoA Tablosu	2	active	2	\N	2026-07-09 13:04:52.4946+03	2026-07-09 13:04:52.4946+03
+3	3	Phishing Simülasyon Başarı Oranı	Sahte phishing testlerinde doğru davranış gösteren personel oranı	training	percentage	monthly	95	78	90	100	Phishing Simülasyon Platformu	2	active	2	\N	2026-07-09 13:04:52.4946+03	2026-07-09 13:04:52.4946+03
+4	\N	Sistem Availability Oranı	Kritik sistemlerin çalışır durumda olma oranı	availability	percentage	monthly	99.9	99.5	99	100	Monitoring Sistemi	2	active	2	\N	2026-07-09 13:04:52.4946+03	2026-07-09 13:04:52.4946+03
+5	\N	Aylık Güvenlik Olayı Sayısı	Tespit edilen güvenlik olaylarının aylık sayısı	security_incidents	count	monthly	5	12	0	10	SIEM	2	at_risk	2	\N	2026-07-09 13:04:52.4946+03	2026-07-09 13:04:52.4946+03
+\.
+
+
+--
+-- TOC entry 5455 (class 0 OID 17474)
+-- Dependencies: 230
+-- Data for Name: mitigation_actions; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.mitigation_actions (id, title, description, status, priority, assignee_id, due_date, completion_date, created_by, updated_by, created_at, updated_at) FROM stdin;
+\.
+
+
+--
+-- TOC entry 5449 (class 0 OID 17356)
+-- Dependencies: 224
+-- Data for Name: policies; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.policies (id, title, description, version, status, policy_owner_id, effective_date, review_date, parent_policy_id, created_by, updated_by, created_at, updated_at, no, unit, document_type, qdms_code, document_name, qdms_owner, qdms_document, publish_rev_date, distribution) FROM stdin;
+1	Bilgi Güvenliği Politikası	\N	2.1	approved	2	\N	\N	\N	2	\N	2026-07-09 09:17:09.230058+03	2026-07-09 09:17:09.230058+03	\N	\N	\N	\N	\N	\N	\N	\N	\N
+2	Şifre Yönetimi Politikası	\N	1.3	approved	2	\N	\N	\N	2	\N	2026-07-09 09:17:09.230058+03	2026-07-09 09:17:09.230058+03	\N	\N	\N	\N	\N	\N	\N	\N	\N
+3	Temiz Ekran ve Masa Politikası	\N	1.0	draft	2	\N	\N	\N	2	\N	2026-07-09 09:17:09.230058+03	2026-07-09 09:17:09.230058+03	\N	\N	\N	\N	\N	\N	\N	\N	\N
+4	Uzaktan Erişim Politikası	\N	1.1	approved	2	\N	\N	\N	2	\N	2026-07-09 09:17:09.230058+03	2026-07-09 09:17:09.230058+03	\N	\N	\N	\N	\N	\N	\N	\N	\N
+5	Olay Yönetimi Prosedürü	\N	1.0	pending_approval	2	\N	\N	\N	2	\N	2026-07-09 09:17:09.230058+03	2026-07-09 09:17:09.230058+03	\N	\N	\N	\N	\N	\N	\N	\N	\N
+6	Test Politika	\N	2.1	archived	\N	\N	\N	\N	1	1	2026-07-14 09:31:41.714694+03	2026-07-14 09:34:21.209898+03	POL-001	BT Departmani	Politika	QDMS-2024-001	Bilgi Guvenligi Politikasi	Ahmet Yilmaz	BGP-v2.1	01.01.2024 / Rev:2	Tum Personel
+\.
+
+
+--
+-- TOC entry 5471 (class 0 OID 17709)
+-- Dependencies: 246
+-- Data for Name: policy_regulation_mapping; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.policy_regulation_mapping (id, policy_id, regulation_id, created_by, created_at) FROM stdin;
+1	1	10	1	2026-07-14 11:36:17.850313+03
+2	2	11	1	2026-07-14 11:36:17.850313+03
+3	3	12	1	2026-07-14 11:36:17.850313+03
+4	4	13	1	2026-07-14 11:36:17.850313+03
+\.
+
+
+--
+-- TOC entry 5447 (class 0 OID 17323)
+-- Dependencies: 222
+-- Data for Name: regulations; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.regulations (id, framework_name, article_number, title, description, compliance_status, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	ISO 27001	A.5.1	Bilgi güvenliği politikaları	\N	compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+2	ISO 27001	A.6.1	Organizasyon güvenliği	\N	partially_compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+3	ISO 27001	A.8.1	Varlık yönetimi sorumluluğu	\N	non_compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+4	ISO 27001	A.9.1	Erişim kontrolü politikası	\N	compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+5	ISO 27001	A.12.1	Operasyonel prosedürler ve sorumluluklar	\N	partially_compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+6	ISO 27001	A.16.1	Bilgi güvenliği olaylarının yönetimi	\N	non_compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+7	KVKK	M.4	Kişisel verilerin işlenme şartları	\N	compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+8	KVKK	M.12	Veri sahibinin hakları	\N	partially_compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+9	EPDK	E.1	Enerji sektörü siber güvenlik gereklilikleri	\N	non_compliant	1	\N	2026-07-09 09:17:09.211001+03	2026-07-09 09:17:09.211001+03
+11	NIST SP 800-53	AC-2	Account Management	\N	partially_compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 11:36:17.850313+03
+13	NIST SP 800-53	IR-4	Incident Handling	\N	partially_compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 11:36:17.850313+03
+14	NIST SP 800-53	RA-3	Risk Assessment	\N	partially_compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 11:36:17.850313+03
+16	NIST SP 800-53	SI-2	Flaw Remediation	\N	partially_compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 11:36:17.850313+03
+17	NIST SP 800-53	CM-2	Baseline Configuration	\N	partially_compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 11:36:17.850313+03
+10	NIST SP 800-53	AC-1	Access Control Policy	\N	compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 13:01:16.455353+03
+12	NIST SP 800-53	IR-1	Incident Response Policy	\N	compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 13:01:16.455353+03
+15	NIST SP 800-53	SC-1	System and Comm. Protection	\N	compliant	1	\N	2026-07-14 11:36:17.850313+03	2026-07-14 13:01:16.455353+03
+18	NIST CSF	ID.AM	Asset Management	\N	compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+19	NIST CSF	ID.GV	Governance	\N	compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+20	NIST CSF	ID.RA	Risk Assessment	\N	compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+21	NIST CSF	PR.AC	Access Control	\N	compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+22	NIST CSF	PR.DS	Data Security	\N	compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+23	NIST CSF	PR.IP	Info Protection	\N	partially_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+24	NIST CSF	DE.AE	Anomalies and Events	\N	non_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+25	NIST CSF	DE.CM	Security Monitoring	\N	partially_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+26	NIST CSF	DE.DP	Detection Processes	\N	non_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+27	NIST CSF	RS.RP	Response Planning	\N	non_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+28	NIST CSF	RS.CO	Communications	\N	partially_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+29	NIST CSF	RS.AN	Analysis	\N	non_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+30	NIST CSF	RS.MI	Mitigation	\N	non_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+31	NIST CSF	RC.RP	Recovery Planning	\N	partially_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+32	NIST CSF	RC.IM	Improvements	\N	compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+33	NIST CSF	RC.CO	Recovery Communications	\N	partially_compliant	1	\N	2026-07-14 13:01:36.522188+03	2026-07-14 13:01:36.522188+03
+34	7545 Siber Güvenlik Kanunu	Md.7	Siber olay bildirim sureci	\N	compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+35	7545 Siber Güvenlik Kanunu	Md.8	Guvenlik tedbirleri	\N	partially_compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+36	7545 Siber Güvenlik Kanunu	Md.9	Denetim ve bilgi-belge	\N	non_compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+37	7545 Siber Güvenlik Kanunu	Md.10	Kritik altyapi tedarikci	\N	non_compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+38	7545 Siber Güvenlik Kanunu	Md.11	SOME yapilanmasi	\N	non_compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+39	7545 Siber Güvenlik Kanunu	Md.12	Personel guvenlik sorusturmasi	\N	non_compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+40	7545 Siber Güvenlik Kanunu	Md.15	Egitim ve farkindalik	\N	partially_compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+41	7545 Siber Güvenlik Kanunu	Md.18	Sizma testi ve zafiyet taramasi	\N	compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+42	7545 Siber Güvenlik Kanunu	Md.20	Idari para cezalari	\N	compliant	1	\N	2026-07-14 14:07:15.622448+03	2026-07-14 14:07:50.726593+03
+\.
+
+
+--
+-- TOC entry 5469 (class 0 OID 17678)
+-- Dependencies: 244
+-- Data for Name: risk_asset_mapping; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.risk_asset_mapping (id, risk_id, asset_id, created_by, created_at) FROM stdin;
+1	1	2	2	2026-07-09 09:17:09.266918+03
+2	2	5	2	2026-07-09 09:17:09.266918+03
+3	3	1	2	2026-07-09 09:17:09.266918+03
+\.
+
+
+--
+-- TOC entry 5467 (class 0 OID 17647)
+-- Dependencies: 242
+-- Data for Name: risk_policy_mapping; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.risk_policy_mapping (id, risk_id, policy_id, created_by, created_at) FROM stdin;
+1	1	4	2	2026-07-09 09:17:09.266918+03
+2	2	1	2	2026-07-09 09:17:09.266918+03
+3	3	5	2	2026-07-09 09:17:09.266918+03
+\.
+
+
+--
+-- TOC entry 5465 (class 0 OID 17616)
+-- Dependencies: 240
+-- Data for Name: risk_regulation_mapping; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.risk_regulation_mapping (id, risk_id, regulation_id, created_by, created_at) FROM stdin;
+1	1	4	2	2026-07-09 09:17:09.266918+03
+2	1	3	2	2026-07-09 09:17:09.266918+03
+3	2	7	2	2026-07-09 09:17:09.266918+03
+4	2	8	2	2026-07-09 09:17:09.266918+03
+5	3	6	2	2026-07-09 09:17:09.266918+03
+\.
+
+
+--
+-- TOC entry 5453 (class 0 OID 17432)
+-- Dependencies: 228
+-- Data for Name: risks; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.risks (id, title, description, threat, vulnerability, impact, likelihood, risk_score, risk_level, status, owner_id, created_by, updated_by, created_at, updated_at) FROM stdin;
+3	Fidye Yazılımı Saldırısı	Kritik sistemlerin şifrelenmesi riski	Fidye yazılımı grubu	Güncel olmayan sistemler	5	2	10	medium	open	4	2	\N	2026-07-09 09:17:09.252056+03	2026-07-09 09:17:09.252056+03
+4	SAP Yetki İhlali	ERP sisteminde yetkisiz işlem riski	İç kullanıcı	Aşırı yetkilendirme	3	3	9	medium	open	4	2	\N	2026-07-09 09:17:09.252056+03	2026-07-09 09:17:09.252056+03
+5	DDoS Saldırısı	Web servislerinin erişilemez hale gelmesi	Siber saldırgan	Yetersiz bant genişliği	3	2	6	medium	accepted	4	2	\N	2026-07-09 09:17:09.252056+03	2026-07-09 09:17:09.252056+03
+1	SCADA Sistemine Yetkisiz Erişim	Fabrika üretim sistemlerine siber saldırı riski	Siber saldırgan	Zayıf ağ segmentasyonu	4	3	12	high	open	4	2	2	2026-07-09 09:17:09.252056+03	2026-07-09 14:49:43.711042+03
+2	Veri Sızıntısı - Çalışan Verileri	KVKK kapsamındaki kişisel verilerin ifşa riski	İç tehdit / Hacker	Yetersiz erişim kontrolü	4	4	16	critical	mitigating	4	2	1	2026-07-09 09:17:09.252056+03	2026-07-10 09:23:43.303769+03
+\.
+
+
+--
+-- TOC entry 5481 (class 0 OID 17861)
+-- Dependencies: 256
+-- Data for Name: stakeholders; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.stakeholders (id, name, category, requirements, expectations, influence_level, contact_info, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	Yönetim Kurulu	shareholders	Stratejik yönlendirme ve risk gözetimi	Düzenli raporlama ve büyük risklerin bildirilmesi	high	\N	2	\N	2026-07-09 13:04:52.435433+03	2026-07-09 13:04:52.435433+03
+2	Çalışanlar	employees	Güvenli çalışma ortamı, eğitim	Kişisel verilerin korunması	medium	\N	2	\N	2026-07-09 13:04:52.435433+03	2026-07-09 13:04:52.435433+03
+3	Müşteriler	customers	Veri gizliliği ve güvenliği	Kesintisiz hizmet, güvenli işlemler	high	\N	2	\N	2026-07-09 13:04:52.435433+03	2026-07-09 13:04:52.435433+03
+4	KVKK - Kişisel Verileri Koruma Kurumu	regulators	KVKK uyumluluk	Yasal gerekliliklere tam uyum	high	\N	2	\N	2026-07-09 13:04:52.435433+03	2026-07-09 13:04:52.435433+03
+5	IT Tedarikçileri	suppliers	SLA, güvenlik standartları	Güvenli ürün ve hizmetler	medium	\N	2	\N	2026-07-09 13:04:52.435433+03	2026-07-09 13:04:52.435433+03
+\.
+
+
+--
+-- TOC entry 5487 (class 0 OID 17944)
+-- Dependencies: 262
+-- Data for Name: statement_of_applicability; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.statement_of_applicability (id, control_id, control_title, control_description, category, is_applicable, implementation_status, justification, implementation_details, responsible_person_id, last_review_date, created_by, updated_by, created_at, updated_at) FROM stdin;
+1	A.5.1	Bilgi güvenliği için politikalar	\N	organizational	t	fully_implemented	BGYS politikası onaylandı ve yayınlandı	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+2	A.5.2	Bilgi güvenliği rolleri ve sorumluluklar	\N	organizational	t	fully_implemented	Roller tanımlandı, RACI matrisi mevcut	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+3	A.5.3	Görevlerin ayrılması	\N	organizational	t	partially_implemented	Kritik roller ayrıldı, bazı alanlarda iyileştirme devam ediyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+4	A.5.7	Tehdit istihbaratı	\N	organizational	t	partially_implemented	Temel feed'ler mevcut, gelişmiş TI entegrasyonu planlanıyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+5	A.5.10	Kabul edilebilir bilgi ve teknoloji kullanımı	\N	organizational	t	fully_implemented	Kullanım politikası yayınlandı ve imzalatıldı	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+6	A.6.1	Tarama ve işe alma (screening)	\N	people	t	partially_implemented	İK süreçleri mevcut, siber güvenlik odaklı screening ekleniyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+7	A.6.2	İstihdam sözleşme şartları	\N	people	t	fully_implemented	Gizlilik ve güvenlik maddeleri eklendi	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+8	A.6.3	Bilgi güvenliği farkındalığı, eğitim	\N	people	t	partially_implemented	Yıllık eğitim programı var, phishing simülasyonları ekleniyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+9	A.7.1	Fiziksel güvenlik çevreleri	\N	physical	t	fully_implemented	Veri merkezi ve sunucu odaları güvenli	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+10	A.7.2	Fiziksel giriş kontrolleri	\N	physical	t	fully_implemented	Kartlı geçiş, kamera sistemi mevcut	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+11	A.8.1	Kullanıcı endpoint cihazları	\N	technological	t	partially_implemented	Laptop'larda disk şifreleme var, MDM uygulaması devam ediyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+12	A.8.2	Ayrıcalıklı erişim hakları	\N	technological	t	fully_implemented	PAM çözümü devrede, periyodik gözden geçirme yapılıyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+13	A.8.3	Bilgi erişim kısıtlama	\N	technological	t	fully_implemented	Rol bazlı erişim (RBAC) uygulanıyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+14	A.8.5	Güvenli kimlik doğrulama	\N	technological	t	partially_implemented	MFA kritik sistemlerde aktif, yaygınlaştırılıyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+15	A.8.9	Yapılandırma yönetimi	\N	technological	t	partially_implemented	Baseline'lar tanımlı, otomasyon araçları kurulum aşamasında	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+16	A.8.10	Bilgi silme	\N	technological	t	fully_implemented	Veri silme prosedürü ve araçları mevcut	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+17	A.8.16	İzleme faaliyetleri	\N	technological	t	partially_implemented	SIEM mevcut, log coverage artırılıyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+18	A.8.23	Web filtreleme	\N	technological	t	fully_implemented	Proxy ve kategori bazlı filtreleme aktif	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+19	A.8.28	Güvenli kodlama	\N	technological	t	not_implemented	Geliştirme ekipleri için güvenli kodlama rehberi hazırlanıyor	\N	2	\N	2	\N	2026-07-09 13:04:52.47196+03	2026-07-09 13:04:52.47196+03
+\.
+
+
+--
+-- TOC entry 5445 (class 0 OID 17300)
+-- Dependencies: 220
+-- Data for Name: users; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.users (id, username, email, password_hash, full_name, role, is_active, mfa_enabled, last_login_at, created_at, updated_at) FROM stdin;
+3	denetci	audit@oyakcement.com	$2b$12$JQX6R.wdCEcd2WtRxBtclePlukvF3G.eXgyA9uXUSR3UE4J.66v1a	Denetim Uzmanı	auditor	t	f	\N	2026-07-09 09:17:07.893939+03	2026-07-09 09:17:07.893939+03
+4	risk.sahibi	risk@oyakcement.com	$2b$12$uG0cPpTFY0c1BWESQKjVFOZ87noI0UzMva1HqDh9Y0cNHiPnnhLey	Risk Sorumlusu	risk_owner	t	f	\N	2026-07-09 09:17:07.893939+03	2026-07-09 09:17:07.893939+03
+2	bora.bey	bora@oyakcement.com	$2b$12$FhvD5Ppo5xCOpeRJSYS0U.WnFcknsdIgwvGniDHbLrDzzowaXabze	Bora Bey	grc_manager	t	f	2026-07-14 10:46:25.686141+03	2026-07-09 09:17:07.893939+03	2026-07-14 13:46:24.748135+03
+5	izleyici	viewer@oyakcement.com	$2b$12$JzqV6lXHPf5fQn.dlxoa8OYnmvutwJE7.PzI2EZ0FQAGM8A7OKcd2	Görüntüleyici	viewer	t	f	2026-07-14 10:47:08.732425+03	2026-07-09 09:17:07.893939+03	2026-07-14 13:47:07.93359+03
+1	admin	admin@oyakcement.com	$2b$12$qSKfn0FbruX0/Rffpm86r.XjmyoKNXThTjogcxwy9pb7LJabOP2sO	Admin Kullanıcı	admin	t	f	2026-07-14 11:09:07.753858+03	2026-07-09 09:17:07.893939+03	2026-07-14 14:09:07.248729+03
+\.
+
+
+--
+-- TOC entry 5461 (class 0 OID 17571)
+-- Dependencies: 236
+-- Data for Name: virtual_machines; Type: TABLE DATA; Schema: public; Owner: grc_user
+--
+
+COPY public.virtual_machines (id, vm_name, server_name, operating_system, cpu_info, ram_info, ip_address, last_update_date, last_backup_date, status, risk_level, description, created_by, created_at, updated_at) FROM stdin;
+1	OYAK-WEB-01	ESXi-Host-01	Ubuntu 22.04 LTS	4 vCPU	16 GB	192.168.1.101	2026-07-04	2026-07-08	running	low	\N	2	2026-07-09 06:17:09.343514	2026-07-09 06:17:09.343514
+2	OYAK-DB-01	ESXi-Host-01	Windows Server 2019	8 vCPU	32 GB	192.168.1.102	2026-05-25	2026-07-07	running	critical	\N	2	2026-07-09 06:17:09.343514	2026-07-09 06:17:09.343514
+3	OYAK-APP-01	ESXi-Host-02	CentOS 7	6 vCPU	24 GB	192.168.1.103	2026-04-10	2026-07-02	running	high	\N	2	2026-07-09 06:17:09.343514	2026-07-09 06:17:09.343514
+4	OYAK-TEST-01	ESXi-Host-02	Ubuntu 20.04 LTS	2 vCPU	8 GB	192.168.1.104	2026-06-29	2026-07-06	stopped	medium	\N	2	2026-07-09 06:17:09.343514	2026-07-09 06:17:09.343514
+5	OYAK-BAK-01	ESXi-Host-03	Windows Server 2022	4 vCPU	16 GB	192.168.1.105	2026-07-07	2026-07-09	maintenance	low	\N	2	2026-07-09 06:17:09.343514	2026-07-09 06:17:09.343514
+6	OYAK-MAIL-01	ESXi-Host-03	Debian 11	4 vCPU	12 GB	192.168.1.106	2026-07-06	2026-07-08	running	medium	\N	2	2026-07-09 06:17:09.343514	2026-07-09 06:17:09.343514
+\.
+
+
+--
+-- TOC entry 5544 (class 0 OID 0)
+-- Dependencies: 249
+-- Name: action_risk_mapping_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.action_risk_mapping_id_seq', 1, false);
+
+
+--
+-- TOC entry 5545 (class 0 OID 0)
+-- Dependencies: 225
+-- Name: assets_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.assets_id_seq', 5, true);
+
+
+--
+-- TOC entry 5546 (class 0 OID 0)
+-- Dependencies: 237
+-- Name: attachments_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.attachments_id_seq', 1, false);
+
+
+--
+-- TOC entry 5547 (class 0 OID 0)
+-- Dependencies: 265
+-- Name: audit_plans_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.audit_plans_id_seq', 5, true);
+
+
+--
+-- TOC entry 5548 (class 0 OID 0)
+-- Dependencies: 259
+-- Name: audit_programs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.audit_programs_id_seq', 1, true);
+
+
+--
+-- TOC entry 5549 (class 0 OID 0)
+-- Dependencies: 271
+-- Name: backup_logs_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.backup_logs_id_seq', 27, true);
+
+
+--
+-- TOC entry 5550 (class 0 OID 0)
+-- Dependencies: 233
+-- Name: backups_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.backups_id_seq', 37, true);
+
+
+--
+-- TOC entry 5551 (class 0 OID 0)
+-- Dependencies: 253
+-- Name: external_issues_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.external_issues_id_seq', 3, true);
+
+
+--
+-- TOC entry 5552 (class 0 OID 0)
+-- Dependencies: 247
+-- Name: finding_risk_mapping_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.finding_risk_mapping_id_seq', 1, false);
+
+
+--
+-- TOC entry 5553 (class 0 OID 0)
+-- Dependencies: 231
+-- Name: findings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.findings_id_seq', 6, true);
+
+
+--
+-- TOC entry 5554 (class 0 OID 0)
+-- Dependencies: 273
+-- Name: incidents_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.incidents_id_seq', 1, false);
+
+
+--
+-- TOC entry 5555 (class 0 OID 0)
+-- Dependencies: 251
+-- Name: internal_issues_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.internal_issues_id_seq', 3, true);
+
+
+--
+-- TOC entry 5556 (class 0 OID 0)
+-- Dependencies: 263
+-- Name: isms_objectives_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.isms_objectives_id_seq', 3, true);
+
+
+--
+-- TOC entry 5557 (class 0 OID 0)
+-- Dependencies: 257
+-- Name: isms_scope_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.isms_scope_id_seq', 1, true);
+
+
+--
+-- TOC entry 5558 (class 0 OID 0)
+-- Dependencies: 269
+-- Name: kpi_measurements_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.kpi_measurements_id_seq', 1, false);
+
+
+--
+-- TOC entry 5559 (class 0 OID 0)
+-- Dependencies: 267
+-- Name: kpis_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.kpis_id_seq', 5, true);
+
+
+--
+-- TOC entry 5560 (class 0 OID 0)
+-- Dependencies: 229
+-- Name: mitigation_actions_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.mitigation_actions_id_seq', 1, false);
+
+
+--
+-- TOC entry 5561 (class 0 OID 0)
+-- Dependencies: 223
+-- Name: policies_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.policies_id_seq', 6, true);
+
+
+--
+-- TOC entry 5562 (class 0 OID 0)
+-- Dependencies: 245
+-- Name: policy_regulation_mapping_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.policy_regulation_mapping_id_seq', 4, true);
+
+
+--
+-- TOC entry 5563 (class 0 OID 0)
+-- Dependencies: 221
+-- Name: regulations_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.regulations_id_seq', 42, true);
+
+
+--
+-- TOC entry 5564 (class 0 OID 0)
+-- Dependencies: 243
+-- Name: risk_asset_mapping_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.risk_asset_mapping_id_seq', 3, true);
+
+
+--
+-- TOC entry 5565 (class 0 OID 0)
+-- Dependencies: 241
+-- Name: risk_policy_mapping_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.risk_policy_mapping_id_seq', 3, true);
+
+
+--
+-- TOC entry 5566 (class 0 OID 0)
+-- Dependencies: 239
+-- Name: risk_regulation_mapping_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.risk_regulation_mapping_id_seq', 5, true);
+
+
+--
+-- TOC entry 5567 (class 0 OID 0)
+-- Dependencies: 227
+-- Name: risks_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.risks_id_seq', 5, true);
+
+
+--
+-- TOC entry 5568 (class 0 OID 0)
+-- Dependencies: 255
+-- Name: stakeholders_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.stakeholders_id_seq', 5, true);
+
+
+--
+-- TOC entry 5569 (class 0 OID 0)
+-- Dependencies: 261
+-- Name: statement_of_applicability_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.statement_of_applicability_id_seq', 19, true);
+
+
+--
+-- TOC entry 5570 (class 0 OID 0)
+-- Dependencies: 219
+-- Name: users_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.users_id_seq', 5, true);
+
+
+--
+-- TOC entry 5571 (class 0 OID 0)
+-- Dependencies: 235
+-- Name: virtual_machines_id_seq; Type: SEQUENCE SET; Schema: public; Owner: grc_user
+--
+
+SELECT pg_catalog.setval('public.virtual_machines_id_seq', 6, true);
+
+
+--
+-- TOC entry 5174 (class 2606 OID 17780)
+-- Name: action_risk_mapping action_risk_mapping_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.action_risk_mapping
+    ADD CONSTRAINT action_risk_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5100 (class 2606 OID 17411)
+-- Name: assets assets_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.assets
+    ADD CONSTRAINT assets_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5134 (class 2606 OID 17606)
+-- Name: attachments attachments_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.attachments
+    ADD CONSTRAINT attachments_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5203 (class 2606 OID 18028)
+-- Name: audit_plans audit_plans_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_plans
+    ADD CONSTRAINT audit_plans_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5193 (class 2606 OID 17931)
+-- Name: audit_programs audit_programs_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_programs
+    ADD CONSTRAINT audit_programs_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5214 (class 2606 OID 18153)
+-- Name: backup_logs backup_logs_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.backup_logs
+    ADD CONSTRAINT backup_logs_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5126 (class 2606 OID 17562)
+-- Name: backups backups_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.backups
+    ADD CONSTRAINT backups_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5184 (class 2606 OID 17848)
+-- Name: external_issues external_issues_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.external_issues
+    ADD CONSTRAINT external_issues_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5167 (class 2606 OID 17749)
+-- Name: finding_risk_mapping finding_risk_mapping_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.finding_risk_mapping
+    ADD CONSTRAINT finding_risk_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5119 (class 2606 OID 17526)
+-- Name: findings findings_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.findings
+    ADD CONSTRAINT findings_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5220 (class 2606 OID 18180)
+-- Name: incidents incidents_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.incidents
+    ADD CONSTRAINT incidents_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5181 (class 2606 OID 17819)
+-- Name: internal_issues internal_issues_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.internal_issues
+    ADD CONSTRAINT internal_issues_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5200 (class 2606 OID 17994)
+-- Name: isms_objectives isms_objectives_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_objectives
+    ADD CONSTRAINT isms_objectives_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5190 (class 2606 OID 17902)
+-- Name: isms_scope isms_scope_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_scope
+    ADD CONSTRAINT isms_scope_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5212 (class 2606 OID 18107)
+-- Name: kpi_measurements kpi_measurements_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpi_measurements
+    ADD CONSTRAINT kpi_measurements_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5207 (class 2606 OID 18069)
+-- Name: kpis kpis_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpis
+    ADD CONSTRAINT kpis_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5117 (class 2606 OID 17489)
+-- Name: mitigation_actions mitigation_actions_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.mitigation_actions
+    ADD CONSTRAINT mitigation_actions_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5098 (class 2606 OID 17371)
+-- Name: policies policies_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policies
+    ADD CONSTRAINT policies_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5163 (class 2606 OID 17718)
+-- Name: policy_regulation_mapping policy_regulation_mapping_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policy_regulation_mapping
+    ADD CONSTRAINT policy_regulation_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5091 (class 2606 OID 17339)
+-- Name: regulations regulations_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.regulations
+    ADD CONSTRAINT regulations_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5156 (class 2606 OID 17687)
+-- Name: risk_asset_mapping risk_asset_mapping_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_asset_mapping
+    ADD CONSTRAINT risk_asset_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5149 (class 2606 OID 17656)
+-- Name: risk_policy_mapping risk_policy_mapping_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_policy_mapping
+    ADD CONSTRAINT risk_policy_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5142 (class 2606 OID 17625)
+-- Name: risk_regulation_mapping risk_regulation_mapping_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_regulation_mapping
+    ADD CONSTRAINT risk_regulation_mapping_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5111 (class 2606 OID 17452)
+-- Name: risks risks_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risks
+    ADD CONSTRAINT risks_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5188 (class 2606 OID 17876)
+-- Name: stakeholders stakeholders_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.stakeholders
+    ADD CONSTRAINT stakeholders_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5198 (class 2606 OID 17960)
+-- Name: statement_of_applicability statement_of_applicability_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.statement_of_applicability
+    ADD CONSTRAINT statement_of_applicability_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5179 (class 2606 OID 17782)
+-- Name: action_risk_mapping uq_action_risk; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.action_risk_mapping
+    ADD CONSTRAINT uq_action_risk UNIQUE (action_id, risk_id);
+
+
+--
+-- TOC entry 5172 (class 2606 OID 17751)
+-- Name: finding_risk_mapping uq_finding_risk; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.finding_risk_mapping
+    ADD CONSTRAINT uq_finding_risk UNIQUE (finding_id, risk_id);
+
+
+--
+-- TOC entry 5165 (class 2606 OID 17720)
+-- Name: policy_regulation_mapping uq_policy_regulation; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policy_regulation_mapping
+    ADD CONSTRAINT uq_policy_regulation UNIQUE (policy_id, regulation_id);
+
+
+--
+-- TOC entry 5093 (class 2606 OID 17341)
+-- Name: regulations uq_regulation_framework_article; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.regulations
+    ADD CONSTRAINT uq_regulation_framework_article UNIQUE (framework_name, article_number);
+
+
+--
+-- TOC entry 5158 (class 2606 OID 17689)
+-- Name: risk_asset_mapping uq_risk_asset; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_asset_mapping
+    ADD CONSTRAINT uq_risk_asset UNIQUE (risk_id, asset_id);
+
+
+--
+-- TOC entry 5151 (class 2606 OID 17658)
+-- Name: risk_policy_mapping uq_risk_policy; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_policy_mapping
+    ADD CONSTRAINT uq_risk_policy UNIQUE (risk_id, policy_id);
+
+
+--
+-- TOC entry 5144 (class 2606 OID 17627)
+-- Name: risk_regulation_mapping uq_risk_regulation; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_regulation_mapping
+    ADD CONSTRAINT uq_risk_regulation UNIQUE (risk_id, regulation_id);
+
+
+--
+-- TOC entry 5086 (class 2606 OID 17318)
+-- Name: users users_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.users
+    ADD CONSTRAINT users_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5132 (class 2606 OID 17583)
+-- Name: virtual_machines virtual_machines_pkey; Type: CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.virtual_machines
+    ADD CONSTRAINT virtual_machines_pkey PRIMARY KEY (id);
+
+
+--
+-- TOC entry 5175 (class 1259 OID 17799)
+-- Name: ix_action_risk_mapping_action_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_action_risk_mapping_action_id ON public.action_risk_mapping USING btree (action_id);
+
+
+--
+-- TOC entry 5176 (class 1259 OID 17798)
+-- Name: ix_action_risk_mapping_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_action_risk_mapping_id ON public.action_risk_mapping USING btree (id);
+
+
+--
+-- TOC entry 5177 (class 1259 OID 17800)
+-- Name: ix_action_risk_mapping_risk_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_action_risk_mapping_risk_id ON public.action_risk_mapping USING btree (risk_id);
+
+
+--
+-- TOC entry 5101 (class 1259 OID 17427)
+-- Name: ix_assets_asset_type; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_assets_asset_type ON public.assets USING btree (asset_type);
+
+
+--
+-- TOC entry 5102 (class 1259 OID 17429)
+-- Name: ix_assets_criticality; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_assets_criticality ON public.assets USING btree (criticality);
+
+
+--
+-- TOC entry 5103 (class 1259 OID 17430)
+-- Name: ix_assets_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_assets_id ON public.assets USING btree (id);
+
+
+--
+-- TOC entry 5104 (class 1259 OID 17428)
+-- Name: ix_assets_owner_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_assets_owner_id ON public.assets USING btree (owner_id);
+
+
+--
+-- TOC entry 5135 (class 1259 OID 17613)
+-- Name: ix_attachments_entity_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_attachments_entity_id ON public.attachments USING btree (entity_id);
+
+
+--
+-- TOC entry 5136 (class 1259 OID 17612)
+-- Name: ix_attachments_entity_type; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_attachments_entity_type ON public.attachments USING btree (entity_type);
+
+
+--
+-- TOC entry 5137 (class 1259 OID 17614)
+-- Name: ix_attachments_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_attachments_id ON public.attachments USING btree (id);
+
+
+--
+-- TOC entry 5204 (class 1259 OID 18049)
+-- Name: ix_audit_plans_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_audit_plans_id ON public.audit_plans USING btree (id);
+
+
+--
+-- TOC entry 5194 (class 1259 OID 17942)
+-- Name: ix_audit_programs_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_audit_programs_id ON public.audit_programs USING btree (id);
+
+
+--
+-- TOC entry 5215 (class 1259 OID 18162)
+-- Name: ix_backup_logs_backup_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_backup_logs_backup_id ON public.backup_logs USING btree (backup_id);
+
+
+--
+-- TOC entry 5216 (class 1259 OID 18161)
+-- Name: ix_backup_logs_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_backup_logs_id ON public.backup_logs USING btree (id);
+
+
+--
+-- TOC entry 5217 (class 1259 OID 18159)
+-- Name: ix_backup_logs_operation_date; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_backup_logs_operation_date ON public.backup_logs USING btree (operation_date);
+
+
+--
+-- TOC entry 5218 (class 1259 OID 18160)
+-- Name: ix_backup_logs_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_backup_logs_status ON public.backup_logs USING btree (status);
+
+
+--
+-- TOC entry 5127 (class 1259 OID 17569)
+-- Name: ix_backups_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_backups_id ON public.backups USING btree (id);
+
+
+--
+-- TOC entry 5128 (class 1259 OID 17568)
+-- Name: ix_backups_server_name; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_backups_server_name ON public.backups USING btree (server_name);
+
+
+--
+-- TOC entry 5185 (class 1259 OID 17859)
+-- Name: ix_external_issues_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_external_issues_id ON public.external_issues USING btree (id);
+
+
+--
+-- TOC entry 5168 (class 1259 OID 17768)
+-- Name: ix_finding_risk_mapping_finding_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_finding_risk_mapping_finding_id ON public.finding_risk_mapping USING btree (finding_id);
+
+
+--
+-- TOC entry 5169 (class 1259 OID 17767)
+-- Name: ix_finding_risk_mapping_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_finding_risk_mapping_id ON public.finding_risk_mapping USING btree (id);
+
+
+--
+-- TOC entry 5170 (class 1259 OID 17769)
+-- Name: ix_finding_risk_mapping_risk_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_finding_risk_mapping_risk_id ON public.finding_risk_mapping USING btree (risk_id);
+
+
+--
+-- TOC entry 5120 (class 1259 OID 17546)
+-- Name: ix_findings_closure_deadline; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_findings_closure_deadline ON public.findings USING btree (closure_deadline);
+
+
+--
+-- TOC entry 5121 (class 1259 OID 17544)
+-- Name: ix_findings_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_findings_id ON public.findings USING btree (id);
+
+
+--
+-- TOC entry 5122 (class 1259 OID 17542)
+-- Name: ix_findings_responsible_user_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_findings_responsible_user_id ON public.findings USING btree (responsible_user_id);
+
+
+--
+-- TOC entry 5123 (class 1259 OID 17543)
+-- Name: ix_findings_severity; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_findings_severity ON public.findings USING btree (severity);
+
+
+--
+-- TOC entry 5124 (class 1259 OID 17545)
+-- Name: ix_findings_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_findings_status ON public.findings USING btree (status);
+
+
+--
+-- TOC entry 5221 (class 1259 OID 18201)
+-- Name: ix_incidents_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_incidents_id ON public.incidents USING btree (id);
+
+
+--
+-- TOC entry 5222 (class 1259 OID 18203)
+-- Name: ix_incidents_incident_type; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_incidents_incident_type ON public.incidents USING btree (incident_type);
+
+
+--
+-- TOC entry 5223 (class 1259 OID 18204)
+-- Name: ix_incidents_severity; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_incidents_severity ON public.incidents USING btree (severity);
+
+
+--
+-- TOC entry 5224 (class 1259 OID 18202)
+-- Name: ix_incidents_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_incidents_status ON public.incidents USING btree (status);
+
+
+--
+-- TOC entry 5182 (class 1259 OID 17830)
+-- Name: ix_internal_issues_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_internal_issues_id ON public.internal_issues USING btree (id);
+
+
+--
+-- TOC entry 5201 (class 1259 OID 18010)
+-- Name: ix_isms_objectives_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_isms_objectives_id ON public.isms_objectives USING btree (id);
+
+
+--
+-- TOC entry 5191 (class 1259 OID 17913)
+-- Name: ix_isms_scope_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_isms_scope_id ON public.isms_scope USING btree (id);
+
+
+--
+-- TOC entry 5208 (class 1259 OID 18130)
+-- Name: ix_kpi_measurements_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_kpi_measurements_id ON public.kpi_measurements USING btree (id);
+
+
+--
+-- TOC entry 5209 (class 1259 OID 18129)
+-- Name: ix_kpi_measurements_kpi_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_kpi_measurements_kpi_id ON public.kpi_measurements USING btree (kpi_id);
+
+
+--
+-- TOC entry 5210 (class 1259 OID 18128)
+-- Name: ix_kpi_measurements_measurement_date; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_kpi_measurements_measurement_date ON public.kpi_measurements USING btree (measurement_date);
+
+
+--
+-- TOC entry 5205 (class 1259 OID 18090)
+-- Name: ix_kpis_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_kpis_id ON public.kpis USING btree (id);
+
+
+--
+-- TOC entry 5112 (class 1259 OID 17505)
+-- Name: ix_mitigation_actions_assignee_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_mitigation_actions_assignee_id ON public.mitigation_actions USING btree (assignee_id);
+
+
+--
+-- TOC entry 5113 (class 1259 OID 17508)
+-- Name: ix_mitigation_actions_due_date; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_mitigation_actions_due_date ON public.mitigation_actions USING btree (due_date);
+
+
+--
+-- TOC entry 5114 (class 1259 OID 17506)
+-- Name: ix_mitigation_actions_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_mitigation_actions_id ON public.mitigation_actions USING btree (id);
+
+
+--
+-- TOC entry 5115 (class 1259 OID 17507)
+-- Name: ix_mitigation_actions_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_mitigation_actions_status ON public.mitigation_actions USING btree (status);
+
+
+--
+-- TOC entry 5094 (class 1259 OID 17392)
+-- Name: ix_policies_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_policies_id ON public.policies USING btree (id);
+
+
+--
+-- TOC entry 5095 (class 1259 OID 17394)
+-- Name: ix_policies_policy_owner_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_policies_policy_owner_id ON public.policies USING btree (policy_owner_id);
+
+
+--
+-- TOC entry 5096 (class 1259 OID 17393)
+-- Name: ix_policies_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_policies_status ON public.policies USING btree (status);
+
+
+--
+-- TOC entry 5159 (class 1259 OID 17736)
+-- Name: ix_policy_regulation_mapping_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_policy_regulation_mapping_id ON public.policy_regulation_mapping USING btree (id);
+
+
+--
+-- TOC entry 5160 (class 1259 OID 17737)
+-- Name: ix_policy_regulation_mapping_policy_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_policy_regulation_mapping_policy_id ON public.policy_regulation_mapping USING btree (policy_id);
+
+
+--
+-- TOC entry 5161 (class 1259 OID 17738)
+-- Name: ix_policy_regulation_mapping_regulation_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_policy_regulation_mapping_regulation_id ON public.policy_regulation_mapping USING btree (regulation_id);
+
+
+--
+-- TOC entry 5087 (class 1259 OID 17354)
+-- Name: ix_regulations_compliance_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_regulations_compliance_status ON public.regulations USING btree (compliance_status);
+
+
+--
+-- TOC entry 5088 (class 1259 OID 17353)
+-- Name: ix_regulations_framework_name; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_regulations_framework_name ON public.regulations USING btree (framework_name);
+
+
+--
+-- TOC entry 5089 (class 1259 OID 17352)
+-- Name: ix_regulations_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_regulations_id ON public.regulations USING btree (id);
+
+
+--
+-- TOC entry 5152 (class 1259 OID 17705)
+-- Name: ix_risk_asset_mapping_asset_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_asset_mapping_asset_id ON public.risk_asset_mapping USING btree (asset_id);
+
+
+--
+-- TOC entry 5153 (class 1259 OID 17706)
+-- Name: ix_risk_asset_mapping_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_asset_mapping_id ON public.risk_asset_mapping USING btree (id);
+
+
+--
+-- TOC entry 5154 (class 1259 OID 17707)
+-- Name: ix_risk_asset_mapping_risk_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_asset_mapping_risk_id ON public.risk_asset_mapping USING btree (risk_id);
+
+
+--
+-- TOC entry 5145 (class 1259 OID 17675)
+-- Name: ix_risk_policy_mapping_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_policy_mapping_id ON public.risk_policy_mapping USING btree (id);
+
+
+--
+-- TOC entry 5146 (class 1259 OID 17674)
+-- Name: ix_risk_policy_mapping_policy_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_policy_mapping_policy_id ON public.risk_policy_mapping USING btree (policy_id);
+
+
+--
+-- TOC entry 5147 (class 1259 OID 17676)
+-- Name: ix_risk_policy_mapping_risk_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_policy_mapping_risk_id ON public.risk_policy_mapping USING btree (risk_id);
+
+
+--
+-- TOC entry 5138 (class 1259 OID 17645)
+-- Name: ix_risk_regulation_mapping_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_regulation_mapping_id ON public.risk_regulation_mapping USING btree (id);
+
+
+--
+-- TOC entry 5139 (class 1259 OID 17644)
+-- Name: ix_risk_regulation_mapping_regulation_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_regulation_mapping_regulation_id ON public.risk_regulation_mapping USING btree (regulation_id);
+
+
+--
+-- TOC entry 5140 (class 1259 OID 17643)
+-- Name: ix_risk_regulation_mapping_risk_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risk_regulation_mapping_risk_id ON public.risk_regulation_mapping USING btree (risk_id);
+
+
+--
+-- TOC entry 5105 (class 1259 OID 17471)
+-- Name: ix_risks_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risks_id ON public.risks USING btree (id);
+
+
+--
+-- TOC entry 5106 (class 1259 OID 17470)
+-- Name: ix_risks_owner_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risks_owner_id ON public.risks USING btree (owner_id);
+
+
+--
+-- TOC entry 5107 (class 1259 OID 17469)
+-- Name: ix_risks_risk_level; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risks_risk_level ON public.risks USING btree (risk_level);
+
+
+--
+-- TOC entry 5108 (class 1259 OID 17468)
+-- Name: ix_risks_risk_score; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risks_risk_score ON public.risks USING btree (risk_score);
+
+
+--
+-- TOC entry 5109 (class 1259 OID 17472)
+-- Name: ix_risks_status; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_risks_status ON public.risks USING btree (status);
+
+
+--
+-- TOC entry 5186 (class 1259 OID 17887)
+-- Name: ix_stakeholders_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_stakeholders_id ON public.stakeholders USING btree (id);
+
+
+--
+-- TOC entry 5195 (class 1259 OID 17977)
+-- Name: ix_statement_of_applicability_control_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE UNIQUE INDEX ix_statement_of_applicability_control_id ON public.statement_of_applicability USING btree (control_id);
+
+
+--
+-- TOC entry 5196 (class 1259 OID 17976)
+-- Name: ix_statement_of_applicability_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_statement_of_applicability_id ON public.statement_of_applicability USING btree (id);
+
+
+--
+-- TOC entry 5082 (class 1259 OID 17321)
+-- Name: ix_users_email; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE UNIQUE INDEX ix_users_email ON public.users USING btree (email);
+
+
+--
+-- TOC entry 5083 (class 1259 OID 17319)
+-- Name: ix_users_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_users_id ON public.users USING btree (id);
+
+
+--
+-- TOC entry 5084 (class 1259 OID 17320)
+-- Name: ix_users_username; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE UNIQUE INDEX ix_users_username ON public.users USING btree (username);
+
+
+--
+-- TOC entry 5129 (class 1259 OID 17589)
+-- Name: ix_virtual_machines_id; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE INDEX ix_virtual_machines_id ON public.virtual_machines USING btree (id);
+
+
+--
+-- TOC entry 5130 (class 1259 OID 17590)
+-- Name: ix_virtual_machines_vm_name; Type: INDEX; Schema: public; Owner: grc_user
+--
+
+CREATE UNIQUE INDEX ix_virtual_machines_vm_name ON public.virtual_machines USING btree (vm_name);
+
+
+--
+-- TOC entry 5261 (class 2606 OID 17783)
+-- Name: action_risk_mapping action_risk_mapping_action_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.action_risk_mapping
+    ADD CONSTRAINT action_risk_mapping_action_id_fkey FOREIGN KEY (action_id) REFERENCES public.mitigation_actions(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5262 (class 2606 OID 17793)
+-- Name: action_risk_mapping action_risk_mapping_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.action_risk_mapping
+    ADD CONSTRAINT action_risk_mapping_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5263 (class 2606 OID 17788)
+-- Name: action_risk_mapping action_risk_mapping_risk_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.action_risk_mapping
+    ADD CONSTRAINT action_risk_mapping_risk_id_fkey FOREIGN KEY (risk_id) REFERENCES public.risks(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5231 (class 2606 OID 17417)
+-- Name: assets assets_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.assets
+    ADD CONSTRAINT assets_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5232 (class 2606 OID 17412)
+-- Name: assets assets_owner_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.assets
+    ADD CONSTRAINT assets_owner_id_fkey FOREIGN KEY (owner_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5233 (class 2606 OID 17422)
+-- Name: assets assets_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.assets
+    ADD CONSTRAINT assets_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5245 (class 2606 OID 17607)
+-- Name: attachments attachments_uploaded_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.attachments
+    ADD CONSTRAINT attachments_uploaded_by_fkey FOREIGN KEY (uploaded_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5280 (class 2606 OID 18039)
+-- Name: audit_plans audit_plans_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_plans
+    ADD CONSTRAINT audit_plans_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5281 (class 2606 OID 18034)
+-- Name: audit_plans audit_plans_lead_auditor_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_plans
+    ADD CONSTRAINT audit_plans_lead_auditor_id_fkey FOREIGN KEY (lead_auditor_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5282 (class 2606 OID 18029)
+-- Name: audit_plans audit_plans_program_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_plans
+    ADD CONSTRAINT audit_plans_program_id_fkey FOREIGN KEY (program_id) REFERENCES public.audit_programs(id);
+
+
+--
+-- TOC entry 5283 (class 2606 OID 18044)
+-- Name: audit_plans audit_plans_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_plans
+    ADD CONSTRAINT audit_plans_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5272 (class 2606 OID 17932)
+-- Name: audit_programs audit_programs_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_programs
+    ADD CONSTRAINT audit_programs_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5273 (class 2606 OID 17937)
+-- Name: audit_programs audit_programs_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.audit_programs
+    ADD CONSTRAINT audit_programs_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5292 (class 2606 OID 18154)
+-- Name: backup_logs backup_logs_backup_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.backup_logs
+    ADD CONSTRAINT backup_logs_backup_id_fkey FOREIGN KEY (backup_id) REFERENCES public.backups(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5243 (class 2606 OID 17563)
+-- Name: backups backups_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.backups
+    ADD CONSTRAINT backups_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5266 (class 2606 OID 17849)
+-- Name: external_issues external_issues_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.external_issues
+    ADD CONSTRAINT external_issues_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5267 (class 2606 OID 17854)
+-- Name: external_issues external_issues_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.external_issues
+    ADD CONSTRAINT external_issues_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5258 (class 2606 OID 17762)
+-- Name: finding_risk_mapping finding_risk_mapping_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.finding_risk_mapping
+    ADD CONSTRAINT finding_risk_mapping_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5259 (class 2606 OID 17752)
+-- Name: finding_risk_mapping finding_risk_mapping_finding_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.finding_risk_mapping
+    ADD CONSTRAINT finding_risk_mapping_finding_id_fkey FOREIGN KEY (finding_id) REFERENCES public.findings(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5260 (class 2606 OID 17757)
+-- Name: finding_risk_mapping finding_risk_mapping_risk_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.finding_risk_mapping
+    ADD CONSTRAINT finding_risk_mapping_risk_id_fkey FOREIGN KEY (risk_id) REFERENCES public.risks(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5240 (class 2606 OID 17532)
+-- Name: findings findings_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.findings
+    ADD CONSTRAINT findings_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5241 (class 2606 OID 17527)
+-- Name: findings findings_responsible_user_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.findings
+    ADD CONSTRAINT findings_responsible_user_id_fkey FOREIGN KEY (responsible_user_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5242 (class 2606 OID 17537)
+-- Name: findings findings_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.findings
+    ADD CONSTRAINT findings_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5293 (class 2606 OID 18186)
+-- Name: incidents incidents_assigned_to_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.incidents
+    ADD CONSTRAINT incidents_assigned_to_fkey FOREIGN KEY (assigned_to) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5294 (class 2606 OID 18191)
+-- Name: incidents incidents_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.incidents
+    ADD CONSTRAINT incidents_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5295 (class 2606 OID 18181)
+-- Name: incidents incidents_reported_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.incidents
+    ADD CONSTRAINT incidents_reported_by_fkey FOREIGN KEY (reported_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5296 (class 2606 OID 18196)
+-- Name: incidents incidents_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.incidents
+    ADD CONSTRAINT incidents_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5264 (class 2606 OID 17820)
+-- Name: internal_issues internal_issues_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.internal_issues
+    ADD CONSTRAINT internal_issues_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5265 (class 2606 OID 17825)
+-- Name: internal_issues internal_issues_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.internal_issues
+    ADD CONSTRAINT internal_issues_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5277 (class 2606 OID 18000)
+-- Name: isms_objectives isms_objectives_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_objectives
+    ADD CONSTRAINT isms_objectives_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5278 (class 2606 OID 17995)
+-- Name: isms_objectives isms_objectives_owner_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_objectives
+    ADD CONSTRAINT isms_objectives_owner_id_fkey FOREIGN KEY (owner_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5279 (class 2606 OID 18005)
+-- Name: isms_objectives isms_objectives_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_objectives
+    ADD CONSTRAINT isms_objectives_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5270 (class 2606 OID 17903)
+-- Name: isms_scope isms_scope_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_scope
+    ADD CONSTRAINT isms_scope_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5271 (class 2606 OID 17908)
+-- Name: isms_scope isms_scope_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.isms_scope
+    ADD CONSTRAINT isms_scope_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5288 (class 2606 OID 18118)
+-- Name: kpi_measurements kpi_measurements_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpi_measurements
+    ADD CONSTRAINT kpi_measurements_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5289 (class 2606 OID 18108)
+-- Name: kpi_measurements kpi_measurements_kpi_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpi_measurements
+    ADD CONSTRAINT kpi_measurements_kpi_id_fkey FOREIGN KEY (kpi_id) REFERENCES public.kpis(id);
+
+
+--
+-- TOC entry 5290 (class 2606 OID 18113)
+-- Name: kpi_measurements kpi_measurements_measured_by_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpi_measurements
+    ADD CONSTRAINT kpi_measurements_measured_by_id_fkey FOREIGN KEY (measured_by_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5291 (class 2606 OID 18123)
+-- Name: kpi_measurements kpi_measurements_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpi_measurements
+    ADD CONSTRAINT kpi_measurements_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5284 (class 2606 OID 18080)
+-- Name: kpis kpis_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpis
+    ADD CONSTRAINT kpis_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5285 (class 2606 OID 18070)
+-- Name: kpis kpis_objective_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpis
+    ADD CONSTRAINT kpis_objective_id_fkey FOREIGN KEY (objective_id) REFERENCES public.isms_objectives(id);
+
+
+--
+-- TOC entry 5286 (class 2606 OID 18075)
+-- Name: kpis kpis_responsible_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpis
+    ADD CONSTRAINT kpis_responsible_person_id_fkey FOREIGN KEY (responsible_person_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5287 (class 2606 OID 18085)
+-- Name: kpis kpis_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.kpis
+    ADD CONSTRAINT kpis_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5237 (class 2606 OID 17490)
+-- Name: mitigation_actions mitigation_actions_assignee_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.mitigation_actions
+    ADD CONSTRAINT mitigation_actions_assignee_id_fkey FOREIGN KEY (assignee_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5238 (class 2606 OID 17495)
+-- Name: mitigation_actions mitigation_actions_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.mitigation_actions
+    ADD CONSTRAINT mitigation_actions_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5239 (class 2606 OID 17500)
+-- Name: mitigation_actions mitigation_actions_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.mitigation_actions
+    ADD CONSTRAINT mitigation_actions_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5227 (class 2606 OID 17382)
+-- Name: policies policies_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policies
+    ADD CONSTRAINT policies_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5228 (class 2606 OID 17377)
+-- Name: policies policies_parent_policy_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policies
+    ADD CONSTRAINT policies_parent_policy_id_fkey FOREIGN KEY (parent_policy_id) REFERENCES public.policies(id);
+
+
+--
+-- TOC entry 5229 (class 2606 OID 17372)
+-- Name: policies policies_policy_owner_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policies
+    ADD CONSTRAINT policies_policy_owner_id_fkey FOREIGN KEY (policy_owner_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5230 (class 2606 OID 17387)
+-- Name: policies policies_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policies
+    ADD CONSTRAINT policies_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5255 (class 2606 OID 17731)
+-- Name: policy_regulation_mapping policy_regulation_mapping_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policy_regulation_mapping
+    ADD CONSTRAINT policy_regulation_mapping_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5256 (class 2606 OID 17721)
+-- Name: policy_regulation_mapping policy_regulation_mapping_policy_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policy_regulation_mapping
+    ADD CONSTRAINT policy_regulation_mapping_policy_id_fkey FOREIGN KEY (policy_id) REFERENCES public.policies(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5257 (class 2606 OID 17726)
+-- Name: policy_regulation_mapping policy_regulation_mapping_regulation_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.policy_regulation_mapping
+    ADD CONSTRAINT policy_regulation_mapping_regulation_id_fkey FOREIGN KEY (regulation_id) REFERENCES public.regulations(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5225 (class 2606 OID 17342)
+-- Name: regulations regulations_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.regulations
+    ADD CONSTRAINT regulations_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5226 (class 2606 OID 17347)
+-- Name: regulations regulations_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.regulations
+    ADD CONSTRAINT regulations_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5252 (class 2606 OID 17695)
+-- Name: risk_asset_mapping risk_asset_mapping_asset_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_asset_mapping
+    ADD CONSTRAINT risk_asset_mapping_asset_id_fkey FOREIGN KEY (asset_id) REFERENCES public.assets(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5253 (class 2606 OID 17700)
+-- Name: risk_asset_mapping risk_asset_mapping_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_asset_mapping
+    ADD CONSTRAINT risk_asset_mapping_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5254 (class 2606 OID 17690)
+-- Name: risk_asset_mapping risk_asset_mapping_risk_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_asset_mapping
+    ADD CONSTRAINT risk_asset_mapping_risk_id_fkey FOREIGN KEY (risk_id) REFERENCES public.risks(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5249 (class 2606 OID 17669)
+-- Name: risk_policy_mapping risk_policy_mapping_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_policy_mapping
+    ADD CONSTRAINT risk_policy_mapping_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5250 (class 2606 OID 17664)
+-- Name: risk_policy_mapping risk_policy_mapping_policy_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_policy_mapping
+    ADD CONSTRAINT risk_policy_mapping_policy_id_fkey FOREIGN KEY (policy_id) REFERENCES public.policies(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5251 (class 2606 OID 17659)
+-- Name: risk_policy_mapping risk_policy_mapping_risk_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_policy_mapping
+    ADD CONSTRAINT risk_policy_mapping_risk_id_fkey FOREIGN KEY (risk_id) REFERENCES public.risks(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5246 (class 2606 OID 17638)
+-- Name: risk_regulation_mapping risk_regulation_mapping_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_regulation_mapping
+    ADD CONSTRAINT risk_regulation_mapping_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5247 (class 2606 OID 17633)
+-- Name: risk_regulation_mapping risk_regulation_mapping_regulation_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_regulation_mapping
+    ADD CONSTRAINT risk_regulation_mapping_regulation_id_fkey FOREIGN KEY (regulation_id) REFERENCES public.regulations(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5248 (class 2606 OID 17628)
+-- Name: risk_regulation_mapping risk_regulation_mapping_risk_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risk_regulation_mapping
+    ADD CONSTRAINT risk_regulation_mapping_risk_id_fkey FOREIGN KEY (risk_id) REFERENCES public.risks(id) ON DELETE CASCADE;
+
+
+--
+-- TOC entry 5234 (class 2606 OID 17458)
+-- Name: risks risks_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risks
+    ADD CONSTRAINT risks_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5235 (class 2606 OID 17453)
+-- Name: risks risks_owner_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risks
+    ADD CONSTRAINT risks_owner_id_fkey FOREIGN KEY (owner_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5236 (class 2606 OID 17463)
+-- Name: risks risks_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.risks
+    ADD CONSTRAINT risks_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5268 (class 2606 OID 17877)
+-- Name: stakeholders stakeholders_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.stakeholders
+    ADD CONSTRAINT stakeholders_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5269 (class 2606 OID 17882)
+-- Name: stakeholders stakeholders_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.stakeholders
+    ADD CONSTRAINT stakeholders_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5274 (class 2606 OID 17966)
+-- Name: statement_of_applicability statement_of_applicability_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.statement_of_applicability
+    ADD CONSTRAINT statement_of_applicability_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5275 (class 2606 OID 17961)
+-- Name: statement_of_applicability statement_of_applicability_responsible_person_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.statement_of_applicability
+    ADD CONSTRAINT statement_of_applicability_responsible_person_id_fkey FOREIGN KEY (responsible_person_id) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5276 (class 2606 OID 17971)
+-- Name: statement_of_applicability statement_of_applicability_updated_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.statement_of_applicability
+    ADD CONSTRAINT statement_of_applicability_updated_by_fkey FOREIGN KEY (updated_by) REFERENCES public.users(id);
+
+
+--
+-- TOC entry 5244 (class 2606 OID 17584)
+-- Name: virtual_machines virtual_machines_created_by_fkey; Type: FK CONSTRAINT; Schema: public; Owner: grc_user
+--
+
+ALTER TABLE ONLY public.virtual_machines
+    ADD CONSTRAINT virtual_machines_created_by_fkey FOREIGN KEY (created_by) REFERENCES public.users(id);
+
+
+-- Completed on 2026-07-14 15:49:16
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict 8g5eaTnX2JF5Gi7aKsKpygBU6q2g3BIRPlgRkjAuWzZEit06h2hzWvLPvPkBEDD
+
+--
+-- Database "postgres" dump
+--
+
+\connect postgres
+
+--
+-- PostgreSQL database dump
+--
+
+\restrict odZvJ1sFtSEQxQ0iVNwLaedMevSu14Ti70y7b0PQ4JwhJ935RhfdeIrohXMj7gg
+
+-- Dumped from database version 18.3
+-- Dumped by pg_dump version 18.3
+
+-- Started on 2026-07-14 15:49:16
+
+SET statement_timeout = 0;
+SET lock_timeout = 0;
+SET idle_in_transaction_session_timeout = 0;
+SET transaction_timeout = 0;
+SET client_encoding = 'UTF8';
+SET standard_conforming_strings = on;
+SELECT pg_catalog.set_config('search_path', '', false);
+SET check_function_bodies = false;
+SET xmloption = content;
+SET client_min_messages = warning;
+SET row_security = off;
+
+-- Completed on 2026-07-14 15:49:16
+
+--
+-- PostgreSQL database dump complete
+--
+
+\unrestrict odZvJ1sFtSEQxQ0iVNwLaedMevSu14Ti70y7b0PQ4JwhJ935RhfdeIrohXMj7gg
+
+-- Completed on 2026-07-14 15:49:16
+
+--
+-- PostgreSQL database cluster dump complete
+--
+
